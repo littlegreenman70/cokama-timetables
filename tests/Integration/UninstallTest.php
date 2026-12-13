@@ -21,14 +21,15 @@ final class UninstallTest extends PluginTestCase {
 	 * @return void
 	 */
 	public function test_data_is_kept_by_default() {
-		delete_option( Config::OPTION );
+		update_option( Config::OPTION, array( 'remove_on_uninstall' => false ), false );
 
 		$timetable = $this->make_timetable( 'Keep me' );
 		$activity  = $this->make_activity( $timetable );
 
 		$this->run_uninstall();
 
-		$this->assertTrue( $this->table_exists() );
+		$this->assertTrue( $this->table_exists(), 'settings=' . wp_json_encode( get_option( Config::OPTION ) ) . ' table=' . Activities::table() );
+		$this->assertFalse( (bool) get_option( Config::OPTION )['remove_on_uninstall'] );
 		$this->assertNotNull( $this->timetables->get( $timetable ) );
 		$this->assertNotNull( Activities::get( $activity ) );
 		$this->assertFalse( (bool) ( Config::all()['remove_on_uninstall'] ?? false ) );

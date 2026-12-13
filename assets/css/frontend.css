@@ -1,0 +1,349 @@
+/**
+ * Cokama Timetables front end.
+ *
+ * Fonts and colours inherit from the theme. The accent colour is the only
+ * colour the plugin sets, and it is chosen by the site owner.
+ */
+.cokama-tt {
+	--cokama-tt-accent: #2271b1;
+	--cokama-tt-line: rgba(0, 0, 0, 0.12);
+	--cokama-tt-soft: rgba(0, 0, 0, 0.04);
+	--cokama-tt-muted: #4a4a4a;
+	box-sizing: border-box;
+	color: inherit;
+	font: inherit;
+	margin: 0 0 1.5em;
+}
+
+.cokama-tt *,
+.cokama-tt *::before,
+.cokama-tt *::after {
+	box-sizing: inherit;
+}
+
+.cokama-tt__venue {
+	font-size: 1.05em;
+	font-weight: 600;
+	margin: 0 0 0.75em;
+}
+
+.cokama-tt__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 0 1.25em;
+}
+
+.cokama-tt__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+.cokama-tt__chip,
+.cokama-tt__today {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	border: 1px solid var(--cokama-tt-line);
+	border-radius: 999px;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.875rem;
+	line-height: 1.2;
+	min-height: 2.25rem;
+	padding: 0.45rem 0.85rem;
+	text-decoration: none;
+}
+
+.cokama-tt__chip:hover,
+.cokama-tt__today:hover {
+	border-color: var(--cokama-tt-accent);
+}
+
+.cokama-tt__chip.is-active {
+	background: var(--cokama-tt-accent);
+	border-color: var(--cokama-tt-accent);
+	color: #fff;
+}
+
+.cokama-tt__chip:focus-visible,
+.cokama-tt__today:focus-visible,
+.cokama-tt__more summary:focus-visible,
+.cokama-tt__session a:focus-visible {
+	outline: 3px solid var(--cokama-tt-accent);
+	outline-offset: 2px;
+}
+
+.cokama-tt__today {
+	background: var(--cokama-tt-soft);
+	font-weight: 600;
+}
+
+.cokama-tt__day {
+	border-top: 2px solid var(--cokama-tt-line);
+	padding: 1.25rem 0 0.5rem;
+}
+
+.cokama-tt__day + .cokama-tt__day {
+	margin-top: 0.5rem;
+}
+
+.cokama-tt__day[hidden] {
+	display: none;
+}
+
+.cokama-tt__date {
+	font-size: 1.15em;
+	font-weight: 700;
+	margin: 0 0 0.75rem;
+}
+
+.cokama-tt__date:focus {
+	outline: none;
+}
+
+.cokama-tt__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.cokama-tt__session {
+	border-bottom: 1px solid var(--cokama-tt-line);
+	display: grid;
+	gap: 0.25rem 1.25rem;
+	grid-template-columns: minmax(11rem, 14rem) 1fr;
+	padding: 0.9rem 0;
+	position: relative;
+}
+
+.cokama-tt__session:last-child {
+	border-bottom: 0;
+}
+
+.cokama-tt__session[hidden] {
+	display: none;
+}
+
+.cokama-tt__session.is-now {
+	background: var(--cokama-tt-soft);
+	box-shadow: inset 3px 0 0 var(--cokama-tt-accent);
+	padding-left: 0.85rem;
+}
+
+.cokama-tt__now {
+	background: var(--cokama-tt-accent);
+	border-radius: 999px;
+	color: #fff;
+	display: inline-block;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1.4;
+	padding: 0.1rem 0.55rem;
+	text-transform: uppercase;
+	width: max-content;
+}
+
+.cokama-tt__now[hidden] {
+	display: none;
+}
+
+.cokama-tt__time {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	margin: 0;
+}
+
+.cokama-tt__duration {
+	color: var(--cokama-tt-muted);
+	display: block;
+	font-size: 0.875em;
+	font-weight: 400;
+}
+
+.cokama-tt__body {
+	min-width: 0;
+}
+
+.cokama-tt__name {
+	font-size: 1.05em;
+	font-weight: 700;
+	margin: 0 0 0.15rem;
+}
+
+.cokama-tt__level {
+	border: 1px solid var(--cokama-tt-line);
+	border-radius: 999px;
+	display: inline-block;
+	font-size: 0.8em;
+	line-height: 1.4;
+	margin: 0 0 0.35rem;
+	padding: 0.05rem 0.5rem;
+}
+
+.cokama-tt__leader,
+.cokama-tt__repeat,
+.cokama-tt__contact {
+	color: var(--cokama-tt-muted);
+	font-size: 0.9em;
+	margin: 0.15rem 0;
+}
+
+.cokama-tt__contact a {
+	color: var(--cokama-tt-accent);
+	display: inline-block;
+	margin-right: 0.85rem;
+	min-height: 1.75rem;
+	padding: 0.15rem 0;
+}
+
+.cokama-tt__more {
+	margin-top: 0.35rem;
+}
+
+.cokama-tt__more summary {
+	color: var(--cokama-tt-accent);
+	cursor: pointer;
+	display: inline-block;
+	font-size: 0.9em;
+	font-weight: 600;
+	min-height: 1.75rem;
+	padding: 0.15rem 0;
+}
+
+.cokama-tt__description {
+	font-size: 0.925em;
+	margin-top: 0.4rem;
+	max-width: 46em;
+}
+
+.cokama-tt__description p:first-child {
+	margin-top: 0;
+}
+
+.cokama-tt__description p:last-child {
+	margin-bottom: 0;
+}
+
+.cokama-tt__no-match {
+	background: var(--cokama-tt-soft);
+	border: 1px solid var(--cokama-tt-line);
+	margin: 0.5rem 0 0;
+	padding: 0.9rem 1rem;
+}
+
+.cokama-tt__no-match[hidden] {
+	display: none;
+}
+
+.cokama-tt__empty {
+	background: var(--cokama-tt-soft);
+	border: 1px solid var(--cokama-tt-line);
+	margin: 0;
+	padding: 1rem;
+}
+
+.cokama-tt__edit {
+	font-size: 0.85em;
+	margin-top: 0.5rem;
+}
+
+/* Cards: explicit cards view, and the list below 640px. */
+.cokama-tt--cards .cokama-tt__list,
+.cokama-tt--cards .cokama-tt__day {
+	display: block;
+}
+
+.cokama-tt--cards .cokama-tt__date {
+	margin-bottom: 0.65rem;
+}
+
+.cokama-tt--cards .cokama-tt__session {
+	background: #fff;
+	border: 1px solid var(--cokama-tt-line);
+	border-radius: 0.6rem;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	display: block;
+	margin: 0 0 0.75rem;
+	padding: 0.9rem 1rem;
+}
+
+.cokama-tt--cards .cokama-tt__session.is-now {
+	box-shadow: inset 3px 0 0 var(--cokama-tt-accent), 0 1px 2px rgba(0, 0, 0, 0.06);
+	padding-left: 1rem;
+}
+
+.cokama-tt--cards .cokama-tt__time {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-bottom: 0.35rem;
+}
+
+.cokama-tt--cards .cokama-tt__duration {
+	display: inline;
+}
+
+.cokama-tt--cards .cokama-tt__contact a {
+	min-height: 2.75rem;
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var(--cokama-tt-line);
+	border-radius: 0.4rem;
+	margin-right: 0.5rem;
+	text-align: center;
+	text-decoration: none;
+}
+
+.cokama-tt--cards .cokama-tt__now {
+	position: absolute;
+	right: 0.75rem;
+	top: 0.75rem;
+}
+
+@media (max-width: 639px) {
+	.cokama-tt--list .cokama-tt__session {
+		background: #fff;
+		border: 1px solid var(--cokama-tt-line);
+		border-radius: 0.6rem;
+		display: block;
+		margin: 0 0 0.75rem;
+		padding: 0.9rem 1rem;
+	}
+
+	.cokama-tt--list .cokama-tt__session.is-now {
+		box-shadow: inset 3px 0 0 var(--cokama-tt-accent);
+	}
+
+	.cokama-tt--list .cokama-tt__contact a {
+		border: 1px solid var(--cokama-tt-line);
+		border-radius: 0.4rem;
+		min-height: 2.75rem;
+		padding: 0.6rem 0.9rem;
+		text-align: center;
+		text-decoration: none;
+	}
+
+	.cokama-tt__bar {
+		align-items: stretch;
+	}
+
+	.cokama-tt__chips {
+		width: 100%;
+	}
+
+	.cokama-tt__today {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cokama-tt {
+		scroll-behavior: auto;
+	}
+}

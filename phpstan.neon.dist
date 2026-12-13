@@ -1,0 +1,16 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- src
+		- cokama-timetables.php
+		- uninstall.php
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+		- tests/stubs/elementor.php
+		- tests/stubs/wp-cli.php
+	scanFiles:
+		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php

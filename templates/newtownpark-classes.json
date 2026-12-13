@@ -1,0 +1,905 @@
+{
+	"name": "Newtownpark Pastoral Centre classes",
+	"venue": "Newtownpark Pastoral Centre, Newtownpark Avenue, Blackrock",
+	"activities": [
+		{
+			"name": "St. Nicholas, Newtownpark Montessori School",
+			"leader": "Mary Farrelly – Principal",
+			"phone": "01 280 6064",
+			"email": "info.school@smsi.ie",
+			"level": "",
+			"category": "Children",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1,
+						2,
+						3,
+						4,
+						5
+					],
+					"repeat": "weekdays",
+					"start": "08:45",
+					"end": "14:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 0
+		},
+		{
+			"name": "Rowan House After School",
+			"leader": "Susan Cleary",
+			"phone": "083 324 8775",
+			"email": "rowanhouseafterschool@gmail.com",
+			"level": "",
+			"category": "Children",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1,
+						2,
+						3,
+						4,
+						5
+					],
+					"repeat": "weekdays",
+					"start": "13:00",
+					"end": "18:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 1
+		},
+		{
+			"name": "Zumba Dance",
+			"leader": "Justyna Mikolajczyk",
+			"phone": "086 227 9193",
+			"email": "mikolajczykjustyna@gmail.com",
+			"level": "All welcome",
+			"category": "Fitness",
+			"description": "Zumba is a dance fitness class that is fun, energetic, and make you feel amazing! Get fit and happy at this same time!",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "09:15",
+					"end": "10:15",
+					"from": "",
+					"to": ""
+				},
+				{
+					"days": [
+						5
+					],
+					"repeat": "weekly",
+					"start": "09:15",
+					"end": "10:15",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 2
+		},
+		{
+			"name": "Yoga – Cora Garvey",
+			"leader": "Cora Garvey",
+			"phone": "",
+			"email": "garveycora@gmail.com",
+			"level": "",
+			"category": "Fitness",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "11:00",
+					"end": "12:00",
+					"from": "",
+					"to": ""
+				},
+				{
+					"days": [
+						4
+					],
+					"repeat": "weekly",
+					"start": "09:15",
+					"end": "10:15",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 3
+		},
+		{
+			"name": "T’ai Chi",
+			"leader": "Edel Gormally",
+			"phone": "087 266 5263",
+			"email": "",
+			"level": "All welcome",
+			"category": "Fitness",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "12:00",
+					"end": "13:00",
+					"from": "",
+					"to": ""
+				},
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "13:00",
+					"end": "14:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 4
+		},
+		{
+			"name": "Line dancing Class",
+			"leader": "Jane Conalty",
+			"phone": "086 868 3380",
+			"email": "conaltyj@hotmail.com",
+			"level": "All welcome",
+			"category": "Community",
+			"description": "<div>A line dance class for beginners/improvers. Great way to get fit, make friends and have fun. You can pay per class, €10, or by the term.</div> <div>One hour class, Monday 14.00 – 15.00</div>",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "14:00",
+					"end": "15:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 5
+		},
+		{
+			"name": "Senior Citizens Bingo",
+			"leader": "Contact Reception",
+			"phone": "01 210 3887",
+			"email": "",
+			"level": "All welcome",
+			"category": "Fitness",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "14:00",
+					"end": "16:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 6
+		},
+		{
+			"name": "Ballet Leinster School of Dance",
+			"leader": "Shauna Coffey",
+			"phone": "086 265 0082",
+			"email": "shaunaballerina@gmail.com",
+			"level": "",
+			"category": "Dance",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "16:15",
+					"end": "17:00",
+					"from": "",
+					"to": ""
+				},
+				{
+					"days": [
+						6
+					],
+					"repeat": "weekly",
+					"start": "11:00",
+					"end": "13:15",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 7
+		},
+		{
+			"name": "Centring Prayer",
+			"leader": "Laura Gilthorpe",
+			"phone": "087 277 6932",
+			"email": "",
+			"level": "All welcome",
+			"category": "Community",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "19:00",
+					"end": "20:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 8
+		},
+		{
+			"name": "St Vincent de Paul",
+			"leader": "Parish",
+			"phone": "083 400 7094",
+			"email": "",
+			"level": "All welcome",
+			"category": "Community",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "fortnight",
+					"start": "19:30",
+					"end": "21:00",
+					"from": "",
+					"to": "",
+					"anchor": "2026-12-14"
+				}
+			],
+			"sort": 9
+		},
+		{
+			"name": "Newpark Community Orchestra",
+			"leader": "Cormac Shaw",
+			"phone": "",
+			"email": "s.c.shaw@gmail.com",
+			"level": "Intermediate",
+			"category": "Music and clubs",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1
+					],
+					"repeat": "weekly",
+					"start": "19:00",
+					"end": "21:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 10
+		},
+		{
+			"name": "Carysfort Bridge Club",
+			"leader": "Martha Brawn",
+			"phone": "083 887 8471",
+			"email": "",
+			"level": "All welcome",
+			"category": "Music and clubs",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						1,
+						3
+					],
+					"repeat": "weekly",
+					"start": "19:30",
+					"end": "22:30",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 11
+		},
+		{
+			"name": "Sewing Classes",
+			"leader": "Sinéad McCaffrey",
+			"phone": "086 608 1574",
+			"email": "",
+			"level": "Beginners",
+			"category": "Arts and crafts",
+			"description": "Learn to use a sewing machine, read a commercial pattern and make your own clothes",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "09:30",
+					"end": "11:30",
+					"from": "",
+					"to": ""
+				},
+				{
+					"days": [
+						3
+					],
+					"repeat": "weekly",
+					"start": "19:00",
+					"end": "21:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 12
+		},
+		{
+			"name": "Knitting Class",
+			"leader": "Pauline Gallagher",
+			"phone": "",
+			"email": "theknittingclass@gmail.com",
+			"level": "All welcome",
+			"category": "Arts and crafts",
+			"description": "Small group knitting classes for all abilities. Terms run for six weeks with classes running 1 1/2 hours each week, cost €150. Individual attention to students teaching techniques, explaining knitting terms or resolving problems in patterns. email <strong>thekinttingclass@gmail.com</strong>",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "09:30",
+					"end": "11:00",
+					"from": "",
+					"to": ""
+				},
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "11:30",
+					"end": "13:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 13
+		},
+		{
+			"name": "U3A-University of the 3rd Age",
+			"leader": "Ambrose Mullins",
+			"phone": "",
+			"email": "u3a.monkstown@gmail.com",
+			"level": "All welcome",
+			"category": "Music and clubs",
+			"description": "A selection of talks on a variety of subjects – historical, art appreciation, wildlife, Zen, politics, poetry appreciation, health, mapping, wills. Followed by informal discussion, chat and cup of coffee.",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "10:30",
+					"end": "12:30",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 14
+		},
+		{
+			"name": "Book Club",
+			"leader": "Anne Ellis",
+			"phone": "086 8072726",
+			"email": "ellis2005@gmail.com",
+			"level": "All welcome",
+			"category": "Music and clubs",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "monthly_nth",
+					"start": "10:30",
+					"end": "12:00",
+					"from": "",
+					"to": "",
+					"nth": 2
+				}
+			],
+			"sort": 15
+		},
+		{
+			"name": "Fitness League – Active Retired Exercise class",
+			"leader": "Yvonne McMahon",
+			"phone": "086 3900 223",
+			"email": "",
+			"level": "All welcome",
+			"category": "Fitness",
+			"description": "Effective, low impact standing and chair-based exercises suitable for older people. Improve your fitness, balance, strength and coordination with enjoyable exercises all set to a variety of music.",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "14:00",
+					"end": "15:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 16
+		},
+		{
+			"name": "Singing and Drama Studio",
+			"leader": "Georgia Snow / Niambh Doolan",
+			"phone": "",
+			"email": "thesinginganddramastudio@gmail.com",
+			"level": "All welcome",
+			"category": "Music and clubs",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "15:00",
+					"end": "19:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 17
+		},
+		{
+			"name": "O Hanlon Stage School",
+			"leader": "Emer O Hanlon",
+			"phone": "086 337 7195",
+			"email": "",
+			"level": "Intermediate",
+			"category": "Children",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "16:00",
+					"end": "18:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 18
+		},
+		{
+			"name": "Guardian Angels Bridge Club",
+			"leader": "Kathleen Flynn",
+			"phone": "087 271 6009",
+			"email": "",
+			"level": "All welcome",
+			"category": "Music and clubs",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						2
+					],
+					"repeat": "weekly",
+					"start": "19:30",
+					"end": "22:30",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 19
+		},
+		{
+			"name": "Zumba Gold",
+			"leader": "Colette Burke",
+			"phone": "087 247 6673",
+			"email": "info@zumbafantasy.com",
+			"level": "Beginners",
+			"category": "Fitness",
+			"description": "Light fun dance workout for seniors. Move your body to great american music and do easy moves. Great for flexibility, co-ordination and strength. Come to a class and feel the burn!! No experience necessary. Pay weekly.",
+			"sessions": [
+				{
+					"days": [
+						3
+					],
+					"repeat": "weekly",
+					"start": "09:45",
+					"end": "10:45",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 20
+		},
+		{
+			"name": "Art Classes",
+			"leader": "Eorna Walton",
+			"phone": "085 738 3126",
+			"email": "eornawalton@fmgirl.com",
+			"level": "All welcome",
+			"category": "Arts and crafts",
+			"description": "These classes are a journey into drawing skills/painting in all its forms( Black and white ie:charcoal, pencils. ink and colour ie:watercolour, acrylics, oils )",
+			"sessions": [
+				{
+					"days": [
+						3
+					],
+					"repeat": "weekly",
+					"start": "10:00",
+					"end": "12:15",
+					"from": "",
+					"to": ""
+				},
+				{
+					"days": [
+						4
+					],
+					"repeat": "weekly",
+					"start": "10:00",
+					"end": "12:15",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 21
+		},
+		{
+			"name": "Art appreciation",
+			"leader": "Jessica Fahy",
+			"phone": "",
+			"email": "jessfahy@gmail.com",
+			"level": "All welcome",
+			"category": "Arts and crafts",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						3
+					],
+					"repeat": "weekly",
+					"start": "11:15",
+					"end": "13:15",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 22
+		},
+		{
+			"name": "Hats for the Homeless",
+			"leader": "Charlotte Fahey",
+			"phone": "",
+			"email": "faheybc@gmail.com",
+			"level": "All welcome",
+			"category": "Arts and crafts",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						3
+					],
+					"repeat": "monthly_nth",
+					"start": "10:30",
+					"end": "12:00",
+					"from": "",
+					"to": "",
+					"nth": 2
+				}
+			],
+			"sort": 23
+		},
+		{
+			"name": "Flower Club",
+			"leader": "Hazel Bergin",
+			"phone": "",
+			"email": "secretary@southdublinflower.com",
+			"level": "",
+			"category": "Arts and crafts",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						3
+					],
+					"repeat": "monthly_nth",
+					"start": "19:00",
+					"end": "22:00",
+					"from": "",
+					"to": "",
+					"nth": 1
+				}
+			],
+			"sort": 24
+		},
+		{
+			"name": "Fall prevention",
+			"leader": "Sarah Looney",
+			"phone": "",
+			"email": "sarahlooney@googlemail.com",
+			"level": "All welcome",
+			"category": "Fitness",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						4
+					],
+					"repeat": "weekly",
+					"start": "09:30",
+					"end": "11:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 25
+		},
+		{
+			"name": "Crafty Angels",
+			"leader": "Steph Moraghan",
+			"phone": "087 202 0635",
+			"email": "",
+			"level": "All welcome",
+			"category": "Arts and crafts",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						4
+					],
+					"repeat": "fortnight",
+					"start": "14:30",
+					"end": "16:00",
+					"from": "",
+					"to": "",
+					"anchor": "2026-12-17"
+				}
+			],
+			"sort": 26
+		},
+		{
+			"name": "Film club",
+			"leader": "Anna Turrer",
+			"phone": "01 236 0946",
+			"email": "",
+			"level": "All welcome",
+			"category": "Music and clubs",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						4
+					],
+					"repeat": "fortnight",
+					"start": "14:30",
+					"end": "17:00",
+					"from": "",
+					"to": "",
+					"anchor": "2026-12-17"
+				}
+			],
+			"sort": 27
+		},
+		{
+			"name": "Irish Dancing Chaney Farrell Dance",
+			"leader": "Deirdre Farrell",
+			"phone": "",
+			"email": "info@irishdancingclasses.ie",
+			"level": "Beginners",
+			"category": "Dance",
+			"description": "Chaney Farrell Academy – Irish dancing classes held on Thursdays at 4pm for beginner/ improver level. Children are prepared for CLRG Grade Exams. New pupils are welcome. Online registration <a href=\"https://www.irishdancingclasses.ie/\">www.irishdancingclasses.ie</a>",
+			"sessions": [
+				{
+					"days": [
+						4
+					],
+					"repeat": "weekly",
+					"start": "15:45",
+					"end": "19:05",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 28
+		},
+		{
+			"name": "DIY for Children",
+			"leader": "Martin Glynn",
+			"phone": "083 108 5145",
+			"email": "",
+			"level": "Beginners",
+			"category": "Children",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						4
+					],
+					"repeat": "weekly",
+					"start": "17:00",
+					"end": "18:30",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 29
+		},
+		{
+			"name": "DIY for Adults",
+			"leader": "Martin Glynn",
+			"phone": "083 108 5145",
+			"email": "",
+			"level": "Beginners",
+			"category": "Community",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						4
+					],
+					"repeat": "weekly",
+					"start": "18:30",
+					"end": "20:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 30
+		},
+		{
+			"name": "Dance fit class",
+			"leader": "Nichola Flood",
+			"phone": "",
+			"email": "info@thequeenofhealth.ie",
+			"level": "",
+			"category": "Fitness",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						4
+					],
+					"repeat": "weekly",
+					"start": "19:15",
+					"end": "20:15",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 31
+		},
+		{
+			"name": "Córus Singing group",
+			"leader": "Mary Lowe",
+			"phone": "087 967 6351",
+			"email": "info@corus.ie",
+			"level": "",
+			"category": "Music and clubs",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						5
+					],
+					"repeat": "weekly",
+					"start": "11:30",
+					"end": "13:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 32
+		},
+		{
+			"name": "Spectrum Ballet",
+			"leader": "Shauna Coffey",
+			"phone": "086 265 0082",
+			"email": "",
+			"level": "Beginners",
+			"category": "Dance",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						6
+					],
+					"repeat": "weekly",
+					"start": "10:00",
+					"end": "11:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 33
+		},
+		{
+			"name": "Knitting",
+			"leader": "Pauline Gallagher",
+			"phone": "",
+			"email": "theknittingclass@gmail.com",
+			"level": "All welcome",
+			"category": "Arts and crafts",
+			"description": "Small group knitting classes for all abilities. Terms run for six weeks with classes running 1 1/2 hours each week, cost €150. Individual attention to students teaching techniques, explaining knitting terms or resolving problems in patterns. email <strong>thekinttingclass@gmail.com</strong>",
+			"sessions": [
+				{
+					"days": [
+						6
+					],
+					"repeat": "weekly",
+					"start": "11:45",
+					"end": "13:15",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 34
+		},
+		{
+			"name": "Ballroom dancing",
+			"leader": "Kelly Smyth",
+			"phone": "",
+			"email": "kellyjeansmyth@hotmail.com",
+			"level": "",
+			"category": "Dance",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						6
+					],
+					"repeat": "weekly",
+					"start": "12:15",
+					"end": "16:30",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 35
+		},
+		{
+			"name": "Yoga – Emma Duff",
+			"leader": "Emma Duff",
+			"phone": "0863935141",
+			"email": "duff.emma@gmail.com",
+			"level": "All welcome",
+			"category": "Fitness",
+			"description": "",
+			"sessions": [
+				{
+					"days": [
+						6
+					],
+					"repeat": "weekly",
+					"start": "11:00",
+					"end": "12:00",
+					"from": "",
+					"to": ""
+				}
+			],
+			"sort": 36
+		}
+	]
+}

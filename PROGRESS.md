@@ -1,0 +1,27 @@
+# Progress
+
+## Done
+
+- New repo `littlegreenman70/cokama-timetables`, `main` plus `feature/timetables-1.2.21`.
+- Plugin bootstrap, constants, autoloader, activation, `cokama_tools-core` bundled through Strauss, wordpress.org readme and LICENSE.
+- Non-public `cokama_timetable` post type, venue meta and per-timetable display settings.
+- `{$wpdb->prefix}cokama_tt_activities` table with one JSON sessions column, sort order and an upgrade path.
+- Recurrence engine for every week, every second week with an anchor, nth or last weekday of the month, Monday to Friday and one date only, plus optional term dates. Dates are wall-clock dates in the site timezone.
+- Admin: timetables list and empty state, What's on? editor, activity form with day chips, repeat rules and 5-minute time pickers, Add another session, live desktop and phone preview, activity list with edit, duplicate, delete and drag to reorder, display settings and the dismissible Pro line.
+- Front end: `[cokama_timetable]`, Cokama Timetable block and Elementor widget, all through one renderer. Day-grouped list, phone cards, day and level chips with `aria-pressed`, Today button, Happening now, `time` elements, tap-to-call and tap-to-email, descriptions behind More info.
+- Saved hooks: `cokama_tt_capability`, `cokama_tt_views`, `cokama_tt_render`, `cokama_tt_session_extra`, `cokama_tt_allowed_html`, `cokama_tt_elementor_controls`. Documented in `docs/hooks.md`.
+- Demo: `templates/newtownpark-classes.json` and `wp cokama-tt demo`, rebuilt from the Newtownpark classes page with real days, times and repeat rules.
+- Settings, privacy section, uninstall with the remove-data box on and off. `uninstall.php` never boots the plugin.
+- PHPUnit: 18 unit and 38 integration tests, including DST in Europe/Dublin, the fortnightly anchor, nth and last weekdays, term dates, escaping, shortcode and block output, capability and nonce checks, and uninstall.
+- Playwright: 5 tests on `www.cokama.new` covering the empty state, a three-activity timetable, the live preview, day grouping, the day filter, Today, phone cards with tap-to-call and the Elementor widget.
+- WPCS, PHP 7.4 compatibility, PHPStan and the suppression audit pass with zero errors and zero suppressions.
+- Plugin Check: 0 errors, 0 warnings on the unzipped release zip.
+- Eight clean screenshots in `.wordpress-org/` and a contact sheet.
+- Release zip: 123,068 bytes, SHA-256 `9595529ffbc094213c9d9a77a9e2fcfa615f57bd990925f01a7f6c5a25cd4e75`.
+
+## Next
+
+- Claude runs the Docker smoke on PHP 7.4 and 8.4 after the push.
+- Cormac looks at `.wordpress-org/contact-sheet.png` and says if anything looks wrong.
+- Cormac checks the plugin name on wordpress.org before submitting.
+- The Pro add-on can use the saved view and render hooks for several rooms, a week grid and clash warnings.

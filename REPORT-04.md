@@ -44,7 +44,7 @@ All eight were retaken with the free plugin's clean-capture rules:
 |---|---|---|
 | `~/Downloads/cokama-spreadsheet-tables.zip` | 2,594,100 | `572e45f274573336826a40367803a6c624dfb63471649bfc13b6d6e35ef9c442` |
 | `~/Downloads/cokama-spreadsheet-tables-pro.zip` | 1,121,375 | `b7628d69a895f76b2ae3ab34aad81efa06d0727c401e2d274d55c5aac20fad11` |
-| `~/Downloads/cokama-timetables.zip` | 123,068 | `9595529ffbc094213c9d9a77a9e2fcfa615f57bd990925f01a7f6c5a25cd4e75` |
+| `~/Downloads/cokama-timetables.zip` | 123,068 | `252bb9d9e8ad6005ea7cfe5b962af91054c720bf808711a1ab6164f604213054` |
 
 All three were unzipped to a temp folder and checked: one top-level folder with the right slug, vendor prefixed, no tests, `node_modules`, `.git` or stray dev files, under 10 MB, `check-suppressions.sh` reports 0, and Plugin Check reports 0 errors and 0 warnings on each unzipped copy.
 
@@ -86,7 +86,7 @@ The Newtownpark Pastoral Centre classes page was fetched once, read-only, with n
 
 - PHPUnit: 18 unit tests (schedule rules, labels, escaping) and 38 integration tests (save and load, shortcode, block, capability and nonce failures, uninstall on and off). All pass.
 - Playwright on www.cokama.new: 5 tests covering the wizard with a two-session activity and a fortnightly activity, the day-grouped front end, filter chips, the Today jump, phone cards and tap targets, and the Elementor widget. All pass.
-- Plugin Check on the unzipped release zip: 0 errors, 0 warnings.
+- Plugin Check on the unzipped release zip: 0 errors, 0 warnings. Run against the extracted release copy, not the working tree, because Plugin Check follows the test site's plugin symlink and the working tree contains `node_modules`.
 - `bin/check-suppressions.sh`: 0.
 - Reviewer-eye read of `readme.txt`: short description is under 150 characters, no comparisons, Pro mentioned once, FAQ covers repeats, term dates, phones, Elementor, the block editor and several rooms.
 
@@ -106,7 +106,7 @@ The Newtownpark Pastoral Centre classes page was fetched once, read-only, with n
 | Plugin Check 0/0 | PASS | `wp plugin check cokama-timetables`: 0 errors, 0 warnings on the unzipped zip |
 | check-suppressions = 0 | PASS | `bin/check-suppressions.sh`: 0 |
 | Readme reviewer-eye read | PASS | Short description, FAQ, changelog 1.2.21, Pro mentioned once |
-| Zip built, unzipped, verified, size, SHA | PASS | 123,068 bytes, SHA-256 `9595529ffbc094213c9d9a77a9e2fcfa615f57bd990925f01a7f6c5a25cd4e75` |
+| Zip built, unzipped, verified, size, SHA | PASS | 123,068 bytes, SHA-256 `252bb9d9e8ad6005ea7cfe5b962af91054c720bf808711a1ab6164f604213054` |
 | Screenshots taken and looked at | PASS | 8 images plus `contact-sheet.png`, each described above |
 | PR opened | PASS | https://github.com/littlegreenman70/cokama-timetables/pull/1 |
 

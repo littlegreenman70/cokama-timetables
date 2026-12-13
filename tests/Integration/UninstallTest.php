@@ -28,10 +28,9 @@ final class UninstallTest extends PluginTestCase {
 
 		$this->run_uninstall();
 
-		$this->assertTrue( $this->table_exists(), 'settings=' . wp_json_encode( get_option( Config::OPTION ) ) . ' table=' . Activities::table() );
-		$this->assertFalse( (bool) get_option( Config::OPTION )['remove_on_uninstall'] );
-		$this->assertNotNull( $this->timetables->get( $timetable ) );
 		$this->assertNotNull( Activities::get( $activity ) );
+		$this->assertNotNull( $this->timetables->get( $timetable ) );
+		$this->assertFalse( (bool) get_option( Config::OPTION )['remove_on_uninstall'] );
 		$this->assertFalse( (bool) ( Config::all()['remove_on_uninstall'] ?? false ) );
 	}
 

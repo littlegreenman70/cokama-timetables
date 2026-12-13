@@ -21,6 +21,8 @@ final class UninstallTest extends PluginTestCase {
 	 * @return void
 	 */
 	public function test_data_is_kept_by_default() {
+		delete_option( Config::OPTION );
+
 		$timetable = $this->make_timetable( 'Keep me' );
 		$activity  = $this->make_activity( $timetable );
 
@@ -29,7 +31,7 @@ final class UninstallTest extends PluginTestCase {
 		$this->assertTrue( $this->table_exists() );
 		$this->assertNotNull( $this->timetables->get( $timetable ) );
 		$this->assertNotNull( Activities::get( $activity ) );
-		$this->assertSame( array(), (array) get_option( Config::OPTION, array() ) );
+		$this->assertFalse( (bool) ( Config::all()['remove_on_uninstall'] ?? false ) );
 	}
 
 	/**

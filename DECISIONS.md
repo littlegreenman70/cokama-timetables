@@ -15,3 +15,5 @@
 - **The Playwright tests own their content.** They delete all timetables at the start, create their own, and leave the site ready for `wp cokama-tt demo`. Screenshots are captured by a separate script so a test run cannot overwrite the gallery.
 - **The demo page is repointed by the capture script.** The WP-CLI command creates the timetable; the page is a normal WordPress page. The capture script updates its shortcode to the new id so repeated captures never point at a deleted timetable.
 - **Screenshots hide only other plugins' notices.** A capture-only stylesheet hides Elementor's licence banner and the Complianz cookie bar. Real admin pages are not changed.
+
+- **Zips are stamped before they are written.** `bin/build-zip.sh` sets every staged file to one fixed timestamp and zips with `-X`, so two builds of the same tree produce the same SHA. Before this, every rebuild changed the hash and made the reported SHA unverifiable.

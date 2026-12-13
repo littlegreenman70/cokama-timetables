@@ -44,7 +44,9 @@ All eight were retaken with the free plugin's clean-capture rules:
 |---|---|---|
 | `~/Downloads/cokama-spreadsheet-tables.zip` | 2,594,100 | `572e45f274573336826a40367803a6c624dfb63471649bfc13b6d6e35ef9c442` |
 | `~/Downloads/cokama-spreadsheet-tables-pro.zip` | 1,121,375 | `b7628d69a895f76b2ae3ab34aad81efa06d0727c401e2d274d55c5aac20fad11` |
-| `~/Downloads/cokama-timetables.zip` | 123,068 | `252bb9d9e8ad6005ea7cfe5b962af91054c720bf808711a1ab6164f604213054` |
+| `~/Downloads/cokama-timetables.zip` | 118,492 | `f61c86417f919358b985090883b15f27a5c6c1012913a188dcf9599e20e34ea5` |
+
+These hashes are reproducible: `bin/build-zip.sh` stamps every staged file to one fixed timestamp and zips with `-X`, so rebuilding the same tree gives the same SHA.
 
 All three were unzipped to a temp folder and checked: one top-level folder with the right slug, vendor prefixed, no tests, `node_modules`, `.git` or stray dev files, under 10 MB, `check-suppressions.sh` reports 0, and Plugin Check reports 0 errors and 0 warnings on each unzipped copy.
 
@@ -106,7 +108,7 @@ The Newtownpark Pastoral Centre classes page was fetched once, read-only, with n
 | Plugin Check 0/0 | PASS | `wp plugin check cokama-timetables`: 0 errors, 0 warnings on the unzipped zip |
 | check-suppressions = 0 | PASS | `bin/check-suppressions.sh`: 0 |
 | Readme reviewer-eye read | PASS | Short description, FAQ, changelog 1.2.21, Pro mentioned once |
-| Zip built, unzipped, verified, size, SHA | PASS | 123,068 bytes, SHA-256 `252bb9d9e8ad6005ea7cfe5b962af91054c720bf808711a1ab6164f604213054` |
+| Zip built, unzipped, verified, size, SHA | PASS | 118,492 bytes, SHA-256 `f61c86417f919358b985090883b15f27a5c6c1012913a188dcf9599e20e34ea5` |
 | Screenshots taken and looked at | PASS | 8 images plus `contact-sheet.png`, each described above |
 | PR opened | PASS | https://github.com/littlegreenman70/cokama-timetables/pull/1 |
 

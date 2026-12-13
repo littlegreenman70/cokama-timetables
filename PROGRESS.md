@@ -17,7 +17,7 @@
 - WPCS, PHP 7.4 compatibility, PHPStan and the suppression audit pass with zero errors and zero suppressions.
 - Plugin Check: 0 errors, 0 warnings on the unzipped release zip.
 - Eight clean screenshots in `.wordpress-org/` and a contact sheet.
-- Release zip: 123,068 bytes, SHA-256 `252bb9d9e8ad6005ea7cfe5b962af91054c720bf808711a1ab6164f604213054`.
+- Release zip: 118,492 bytes, SHA-256 `f61c86417f919358b985090883b15f27a5c6c1012913a188dcf9599e20e34ea5`.
 
 ## Next
 

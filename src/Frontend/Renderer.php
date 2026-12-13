@@ -12,6 +12,7 @@ use Cokama\Timetables\Schedule\Schedule;
 use Cokama\Timetables\Storage\Activities;
 use Cokama\Timetables\Storage\Timetables;
 use Cokama\Timetables\Support\Config;
+use Cokama\Timetables\Vendor\Cokama\Import\Theme\Theme;
 
 /**
  * Render one timetable.
@@ -54,6 +55,7 @@ final class Renderer {
 				'level'   => '',
 				'filters' => '',
 				'today'   => '',
+				'theme'   => '',
 			),
 			$atts,
 			'cokama_timetable'
@@ -72,6 +74,7 @@ final class Renderer {
 				'level'   => $atts['level'],
 				'filters' => $atts['filters'],
 				'today'   => $atts['today'],
+				'theme'   => $atts['theme'],
 			)
 		);
 	}
@@ -128,10 +131,11 @@ final class Renderer {
 		$classes = array(
 			'cokama-tt',
 			'cokama-tt--' . $settings['view'],
+			'cokama-tt--theme-' . Theme::resolve( (string) $settings['theme'] ),
 		);
 
 		$html  = '<div class="' . esc_attr( implode( ' ', $classes ) ) . '" id="cokama-tt-' . esc_attr( (string) $id ) . '"';
-		$html .= ' style="--cokama-tt-accent:' . esc_attr( $settings['accent'] ) . '"';
+		$html .= ' style="' . esc_attr( Theme::css( (string) $settings['theme'], (string) $settings['accent'], '--cokama-tt' ) ) . '"';
 		$html .= ' data-timetable="' . esc_attr( (string) $id ) . '"';
 		$html .= ' data-day="' . esc_attr( $day_filter ) . '"';
 		$html .= ' data-level="' . esc_attr( $level_filter ) . '"';
@@ -183,6 +187,9 @@ final class Renderer {
 		}
 		if ( isset( $overrides['today'] ) && '' !== (string) $overrides['today'] ) {
 			$settings['today_button'] = $this->truthy( (string) $overrides['today'] );
+		}
+		if ( isset( $overrides['theme'] ) && Theme::is_theme( (string) $overrides['theme'] ) ) {
+			$settings['theme'] = (string) $overrides['theme'];
 		}
 
 		return $settings;
@@ -314,8 +321,12 @@ final class Renderer {
 	private function day_block( $id, array $row, array $settings ) {
 		$is_today = current_time( 'Y-m-d' ) === $row['date'];
 
-		$html  = '<section class="cokama-tt__day" data-day="' . esc_attr( (string) $row['day'] ) . '" data-date="' . esc_attr( $row['date'] ) . '" id="cokama-tt-' . esc_attr( (string) $id ) . '-day-' . esc_attr( $row['date'] ) . '">';
-		$html .= '<h3 class="cokama-tt__date">' . esc_html( $row['label'] ) . '</h3>';
+		$html  = '<section class="cokama-tt__day' . ( $is_today ? ' is-today' : '' ) . '" data-day="' . esc_attr( (string) $row['day'] ) . '" data-date="' . esc_attr( $row['date'] ) . '" id="cokama-tt-' . esc_attr( (string) $id ) . '-day-' . esc_attr( $row['date'] ) . '">';
+		$html .= '<h3 class="cokama-tt__date"><span class="cokama-tt__date-text">' . esc_html( $this->day_label( $row, $is_today ) ) . '</span>';
+		if ( $is_today ) {
+			$html .= '<span class="cokama-tt__today-badge">' . esc_html__( 'Today', 'cokama-timetables' ) . '</span>';
+		}
+		$html .= '</h3>';
 		$html .= '<ol class="cokama-tt__list">';
 
 		foreach ( $row['items'] as $item ) {
@@ -344,9 +355,12 @@ final class Renderer {
 
 		$html  = '<li class="cokama-tt__session" data-level="' . esc_attr( sanitize_title( $level ) ) . '" data-start="' . esc_attr( $item['start'] ) . '" data-end="' . esc_attr( $item['end'] ) . '" data-is-today="' . ( $is_today ? '1' : '0' ) . '">';
 		$html .= '<span class="cokama-tt__now" hidden>' . esc_html__( 'Happening now', 'cokama-timetables' ) . '</span>';
-		$html .= '<p class="cokama-tt__time"><time datetime="' . esc_attr( (string) $date . 'T' . $item['start'] ) . '">' . esc_html( Schedule::time_label( $item['start'] ) ) . '</time> &ndash; <time datetime="' . esc_attr( (string) $date . 'T' . $item['end'] ) . '">' . esc_html( Schedule::time_label( $item['end'] ) ) . '</time>';
+		$html .= '<p class="cokama-tt__time">';
+		$html .= '<span class="cokama-tt__span"><time class="cokama-tt__start" datetime="' . esc_attr( (string) $date . 'T' . $item['start'] ) . '">' . esc_html( Schedule::time_label( $item['start'] ) ) . '</time>';
+		$html .= '<span class="cokama-tt__to" aria-hidden="true">&ndash;</span>';
+		$html .= '<time class="cokama-tt__end" datetime="' . esc_attr( (string) $date . 'T' . $item['end'] ) . '">' . esc_html( Schedule::time_label( $item['end'] ) ) . '</time></span>';
 		if ( '' !== $duration ) {
-			$html .= ' <span class="cokama-tt__duration">' . esc_html( $duration ) . '</span>';
+			$html .= '<span class="cokama-tt__duration">' . esc_html( $duration ) . '</span>';
 		}
 		$html .= '</p>';
 
@@ -354,7 +368,7 @@ final class Renderer {
 		$html .= '<h4 class="cokama-tt__name">' . esc_html( $name ) . '</h4>';
 
 		if ( $settings['show_level'] && '' !== $level ) {
-			$html .= '<span class="cokama-tt__level">' . esc_html( $level ) . '</span>';
+			$html .= '<span class="cokama-tt__level ' . esc_attr( self::level_class( $level ) ) . '">' . esc_html( $level ) . '</span>';
 		}
 
 		if ( $settings['show_leader'] && '' !== (string) $activity['leader'] ) {
@@ -363,10 +377,10 @@ final class Renderer {
 
 		$contact = '';
 		if ( $settings['show_phone'] && '' !== (string) $activity['phone'] ) {
-			$contact .= '<a class="cokama-tt__tel" href="tel:' . esc_attr( $this->tel( (string) $activity['phone'] ) ) . '">' . esc_html( $activity['phone'] ) . '</a>';
+			$contact .= '<a class="cokama-tt__tel" href="tel:' . esc_attr( $this->tel( (string) $activity['phone'] ) ) . '">' . self::icon( 'phone' ) . '<span>' . esc_html( $activity['phone'] ) . '</span></a>';
 		}
 		if ( $settings['show_email'] && '' !== (string) $activity['email'] ) {
-			$contact .= '<a class="cokama-tt__mail" href="mailto:' . esc_attr( (string) $activity['email'] ) . '">' . esc_html__( 'Email', 'cokama-timetables' ) . '</a>';
+			$contact .= '<a class="cokama-tt__mail" href="mailto:' . esc_attr( (string) $activity['email'] ) . '">' . self::icon( 'mail' ) . '<span>' . esc_html__( 'Email', 'cokama-timetables' ) . '</span></a>';
 		}
 		if ( '' !== $contact ) {
 			$html .= '<p class="cokama-tt__contact">' . $contact . '</p>';
@@ -454,6 +468,87 @@ final class Renderer {
 	}
 
 	/**
+	 * Day label with the "Today" prefix removed when the heading carries a badge.
+	 *
+	 * @param array<string,mixed> $row      Row.
+	 * @param bool                $is_today Today.
+	 * @return string
+	 */
+	private function day_label( array $row, $is_today ) {
+		$label = (string) $row['label'];
+		if ( ! $is_today ) {
+			return $label;
+		}
+
+		$prefix = __( 'Today, ', 'cokama-timetables' );
+		if ( 0 === strpos( $label, $prefix ) ) {
+			return substr( $label, strlen( $prefix ) );
+		}
+
+		return $label;
+	}
+
+	/**
+	 * Soft colour class for a level badge.
+	 *
+	 * Fixed colours for the common levels, and a stable colour for anything
+	 * else so a site's own levels still get their own badge. Six pastel
+	 * backgrounds with dark text, all above AA.
+	 *
+	 * @param string $level Level text.
+	 * @return string
+	 */
+	public static function level_class( $level ) {
+		$slug  = sanitize_title( (string) $level );
+		$fixed = array(
+			'all-welcome'  => 'c0',
+			'all-levels'   => 'c0',
+			'beginners'    => 'c1',
+			'beginner'     => 'c1',
+			'intermediate' => 'c2',
+			'improvers'    => 'c2',
+			'advanced'     => 'c3',
+			'children'     => 'c4',
+			'family'       => 'c4',
+			'seniors'      => 'c5',
+		);
+		$sum   = 0;
+		foreach ( str_split( $slug ) as $character ) {
+			$sum += ord( $character );
+		}
+		$colour = isset( $fixed[ $slug ] ) ? $fixed[ $slug ] : 'c' . ( $sum % 6 );
+
+		/**
+		 * Filter the badge colour class for a level.
+		 *
+		 * @param string $colour Class suffix, c0 to c5.
+		 * @param string $level  Level text.
+		 */
+		if ( function_exists( 'apply_filters' ) ) {
+			$colour = (string) apply_filters( 'cokama_tt_level_colour', $colour, (string) $level );
+		}
+
+		return preg_match( '/^c[0-5]$/', $colour ) ? 'cokama-tt__level--' . $colour : 'cokama-tt__level--c0';
+	}
+
+	/**
+	 * Inline SVG icon.
+	 *
+	 * Decorative only: the visible text beside it is what a screen reader
+	 * reads, so the icon is hidden from the accessibility tree.
+	 *
+	 * @param string $name phone or mail.
+	 * @return string
+	 */
+	public static function icon( $name ) {
+		if ( 'phone' === $name ) {
+			return '<svg class="cokama-tt__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>';
+		}
+
+		return '<svg class="cokama-tt__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>';
+	}
+
+	/**
 	 * Tags and attributes this renderer emits, for wp_kses() when the markup
 	 * has to be echoed by another integration (Elementor, widgets).
 	 *
@@ -502,6 +597,19 @@ final class Renderer {
 			'strong'  => array(),
 			'br'      => array(),
 			'ul'      => $global,
+			'svg'     => array(
+				'class'       => true,
+				'viewbox'     => true,
+				'width'       => true,
+				'height'      => true,
+				'aria-hidden' => true,
+				'focusable'   => true,
+				'role'        => true,
+			),
+			'path'    => array(
+				'fill' => true,
+				'd'    => true,
+			),
 		);
 
 		/**

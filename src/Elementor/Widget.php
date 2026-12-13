@@ -157,6 +157,20 @@ final class Widget extends \Elementor\Widget_Base {
 			)
 		);
 
+		$themes = array( '' => __( 'Use the timetable setting', 'cokama-timetables' ) );
+		foreach ( Config::themes() as $theme_id => $theme ) {
+			$themes[ (string) $theme_id ] = (string) $theme['label'];
+		}
+		$this->add_control(
+			'cokama_tt_theme',
+			array(
+				'label'   => __( 'Theme', 'cokama-timetables' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'options' => $themes,
+				'default' => '',
+			)
+		);
+
 		$this->add_control(
 			'cokama_tt_day',
 			array(
@@ -227,6 +241,7 @@ final class Widget extends \Elementor\Widget_Base {
 				$id,
 				array(
 					'view'    => isset( $settings['cokama_tt_view'] ) ? (string) $settings['cokama_tt_view'] : '',
+					'theme'   => isset( $settings['cokama_tt_theme'] ) ? (string) $settings['cokama_tt_theme'] : '',
 					'day'     => isset( $settings['cokama_tt_day'] ) ? (string) $settings['cokama_tt_day'] : '',
 					'level'   => isset( $settings['cokama_tt_level'] ) ? (string) $settings['cokama_tt_level'] : '',
 					'filters' => isset( $settings['cokama_tt_filters'] ) ? (string) $settings['cokama_tt_filters'] : '',

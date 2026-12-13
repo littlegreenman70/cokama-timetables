@@ -143,6 +143,69 @@
 		return document.querySelector(selector);
 	}
 
+	function selectedTheme() {
+		var radio = document.querySelector('input[name="settings[theme]"]:checked');
+		return radio ? radio.value : 'clean';
+	}
+
+	// Same fixed levels and the same character-sum fallback as the renderer,
+	// so the preview badge colour matches the page.
+	function levelClass(value) {
+		var slug = value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+		var fixed = {
+			'all-welcome': 'c0',
+			'all-levels': 'c0',
+			beginners: 'c1',
+			beginner: 'c1',
+			intermediate: 'c2',
+			improvers: 'c2',
+			advanced: 'c3',
+			children: 'c4',
+			family: 'c4',
+			seniors: 'c5'
+		};
+		if (fixed[slug]) {
+			return 'cokama-tt__level--' + fixed[slug];
+		}
+		var sum = 0;
+		for (var i = 0; i < slug.length; i += 1) {
+			sum += slug.charCodeAt(i);
+		}
+		return 'cokama-tt__level--c' + (sum % 6);
+	}
+
+	function applyTheme(shell) {
+		var themes = (window.cokamaTtAdmin && window.cokamaTtAdmin.themes) || {};
+		var id = selectedTheme();
+		var tokens = themes[id] || {};
+		shell.className += ' cokama-tt--theme-' + id;
+
+		Object.keys(tokens).forEach(function (name) {
+			shell.style.setProperty(name, tokens[name]);
+		});
+
+		var accent = field('#cokama-tt-accent');
+		if (accent && accent.value) {
+			shell.style.setProperty('--cokama-tt-accent', accent.value);
+			shell.style.setProperty('--cokama-tt-accent-text', readableOn(accent.value));
+		}
+	}
+
+	function readableOn(hex) {
+		var colour = hex.replace('#', '');
+		if (3 === colour.length) {
+			colour = colour[0] + colour[0] + colour[1] + colour[1] + colour[2] + colour[2];
+		}
+		var channels = [0, 2, 4].map(function (offset) {
+			var value = parseInt(colour.substr(offset, 2), 16) / 255;
+			return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+		});
+		var luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+		var onWhite = 1.05 / (luminance + 0.05);
+		var onBlack = (luminance + 0.05) / 0.05;
+		return onWhite >= onBlack ? '#ffffff' : '#101010';
+	}
+
 	function updatePreview() {
 		var body = field('[data-cokama-preview-body]');
 		var empty = field('[data-cokama-preview-empty]');
@@ -190,13 +253,17 @@
 
 		var shell = document.createElement('div');
 		shell.className = 'cokama-tt cokama-tt--list';
+		applyTheme(shell);
 
 		var section = document.createElement('section');
 		section.className = 'cokama-tt__day';
 
 		var heading = document.createElement('h3');
 		heading.className = 'cokama-tt__date';
-		heading.textContent = days.length ? days.join(', ') : 'Today';
+		var headingText = document.createElement('span');
+		headingText.className = 'cokama-tt__date-text';
+		headingText.textContent = days.length ? days.join(', ') : 'Today';
+		heading.appendChild(headingText);
 		section.appendChild(heading);
 
 		var list = document.createElement('ol');
@@ -207,12 +274,26 @@
 
 		var time = document.createElement('p');
 		time.className = 'cokama-tt__time';
-		time.textContent = start.value + ' – ' + end.value;
 		var span = document.createElement('span');
-		span.className = 'cokama-tt__duration';
-		span.textContent = duration(start.value, end.value);
-		if (span.textContent) {
-			time.appendChild(span);
+		span.className = 'cokama-tt__span';
+		var startTime = document.createElement('time');
+		startTime.className = 'cokama-tt__start';
+		startTime.textContent = start.value;
+		var to = document.createElement('span');
+		to.className = 'cokama-tt__to';
+		to.textContent = '–';
+		var endTime = document.createElement('time');
+		endTime.className = 'cokama-tt__end';
+		endTime.textContent = end.value;
+		span.appendChild(startTime);
+		span.appendChild(to);
+		span.appendChild(endTime);
+		time.appendChild(span);
+		var span2 = document.createElement('span');
+		span2.className = 'cokama-tt__duration';
+		span2.textContent = duration(start.value, end.value);
+		if (span2.textContent) {
+			time.appendChild(span2);
 		}
 		item.appendChild(time);
 
@@ -226,7 +307,7 @@
 
 		if (level && level.value.trim()) {
 			var badge = document.createElement('span');
-			badge.className = 'cokama-tt__level';
+			badge.className = 'cokama-tt__level ' + levelClass(level.value.trim());
 			badge.textContent = level.value.trim();
 			inner.appendChild(badge);
 		}
@@ -441,6 +522,13 @@
 		}
 		form.addEventListener('input', updatePreview);
 		form.addEventListener('change', updatePreview);
+
+		// Theme and accent live in the display settings form above the preview.
+		var settings = document.querySelector('.cokama-tt-details');
+		if (settings) {
+			settings.addEventListener('change', updatePreview);
+			settings.addEventListener('input', updatePreview);
+		}
 	}
 
 	function start() {

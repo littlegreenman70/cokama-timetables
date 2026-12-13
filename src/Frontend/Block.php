@@ -8,6 +8,7 @@
 namespace Cokama\Timetables\Frontend;
 
 use Cokama\Timetables\Storage\Timetables;
+use Cokama\Timetables\Support\Config;
 
 /**
  * Register the "Cokama Timetable" block. It renders on the server through the
@@ -72,6 +73,7 @@ final class Block {
 			'cokamaTtBlock',
 			array(
 				'timetables' => $this->choices(),
+				'themes'     => $this->theme_choices(),
 			)
 		);
 
@@ -105,6 +107,10 @@ final class Block {
 						'type'    => 'boolean',
 						'default' => true,
 					),
+					'theme'     => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 				),
 				'render_callback' => array( $this, 'render' ),
 			)
@@ -131,8 +137,26 @@ final class Block {
 				'level'   => isset( $attributes['level'] ) ? (string) $attributes['level'] : '',
 				'filters' => isset( $attributes['filters'] ) ? ( $attributes['filters'] ? '1' : '0' ) : '',
 				'today'   => isset( $attributes['today'] ) ? ( $attributes['today'] ? '1' : '0' ) : '',
+				'theme'   => isset( $attributes['theme'] ) ? (string) $attributes['theme'] : '',
 			)
 		);
+	}
+
+	/**
+	 * Theme choices for the editor.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	private function theme_choices() {
+		$out = array();
+		foreach ( Config::themes() as $id => $theme ) {
+			$out[] = array(
+				'value' => (string) $id,
+				'label' => (string) $theme['label'],
+			);
+		}
+
+		return $out;
 	}
 
 	/**

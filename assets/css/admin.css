@@ -420,3 +420,79 @@
 	cursor: pointer;
 	font-weight: 600;
 }
+
+/* Theme picker: preview cards with a colour dot, in every plugin the same. */
+.cokama-tt-themes {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	margin: 0 0 1rem;
+	padding: 0.6rem 0.9rem 0.9rem;
+}
+
+.cokama-tt-themes legend {
+	font-weight: 600;
+	padding: 0 0.35rem;
+}
+
+.cokama-tt-themes__grid {
+	display: grid;
+	gap: 0.6rem;
+	grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+}
+
+.cokama-tt-theme {
+	align-items: center;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	font-size: 0.85rem;
+	text-align: center;
+}
+
+.cokama-tt-theme input {
+	margin: 0;
+	position: absolute;
+	opacity: 0;
+}
+
+.cokama-tt-theme__card {
+	align-items: center;
+	background: #fff;
+	border: 2px solid #dcdcde;
+	border-radius: 6px;
+	display: flex;
+	height: 2.75rem;
+	justify-content: center;
+	width: 100%;
+}
+
+.cokama-tt-theme input:checked + .cokama-tt-theme__card {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.cokama-tt-theme input:focus-visible + .cokama-tt-theme__card {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.cokama-tt-theme__dot {
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	display: block;
+	height: 1.25rem;
+	width: 1.25rem;
+}
+
+.cokama-tt-contrast {
+	background: #fcf0e3;
+	border-left: 4px solid #b26b00;
+	margin: 0 0 1rem;
+	padding: 0.5rem 0.75rem;
+}
+
+/* The preview sits inside a card, so drop the outer page shadow. */
+.cokama-tt-preview__frame .cokama-tt__session {
+	box-shadow: none;
+}

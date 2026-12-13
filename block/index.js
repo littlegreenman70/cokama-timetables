@@ -46,6 +46,18 @@
 						set({ view: value });
 					}
 				}),
+				el(components.SelectControl, {
+					label: __('Theme', 'cokama-timetables'),
+					value: attributes.theme,
+					options: [{ value: '', label: __('Use the timetable setting', 'cokama-timetables') }].concat(
+						((window.cokamaTtBlock && window.cokamaTtBlock.themes) || []).map(function (one) {
+							return { value: one.value, label: one.label };
+						})
+					),
+					onChange: function (value) {
+						set({ theme: value });
+					}
+				}),
 				el(components.TextControl, {
 					label: __('Only this day (date or 1-7, optional)', 'cokama-timetables'),
 					value: attributes.day,
@@ -113,7 +125,8 @@
 			day: { type: 'string', default: '' },
 			level: { type: 'string', default: '' },
 			filters: { type: 'boolean', default: true },
-			today: { type: 'boolean', default: true }
+			today: { type: 'boolean', default: true },
+			theme: { type: 'string', default: '' }
 		},
 		edit: edit,
 		save: function () {

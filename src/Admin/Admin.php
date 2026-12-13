@@ -13,6 +13,7 @@ use Cokama\Timetables\Storage\Activities;
 use Cokama\Timetables\Storage\Timetables;
 use Cokama\Timetables\Support\Config;
 use Cokama\Timetables\Vendor\Cokama\Core\Core;
+use Cokama\Timetables\Vendor\Cokama\Import\Theme\Theme;
 
 /**
  * Menu, list, editor, settings and their save handlers.
@@ -93,9 +94,10 @@ final class Admin {
 			'cokama-tt-admin',
 			'cokamaTtAdmin',
 			array(
-				'ajax'  => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
-				'nonce' => wp_create_nonce( 'cokama_tt_reorder' ),
-				'i18n'  => array(
+				'ajax'   => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+				'nonce'  => wp_create_nonce( 'cokama_tt_reorder' ),
+				'themes' => $this->theme_tokens(),
+				'i18n'   => array(
 					'saved'   => __( 'Order saved.', 'cokama-timetables' ),
 					'failed'  => __( 'That did not save. Reload and try again.', 'cokama-timetables' ),
 					'copied'  => __( 'Copied', 'cokama-timetables' ),
@@ -105,6 +107,24 @@ final class Admin {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Localised theme tokens for the live preview.
+	 *
+	 * @return array<string,array<string,string>>
+	 */
+	private function theme_tokens() {
+		$out = array();
+		foreach ( Config::themes() as $id => $theme ) {
+			$tokens = array();
+			foreach ( Theme::tokens( (string) $id, (string) Theme::DEFAULT_ACCENT ) as $key => $value ) {
+				$tokens[ '--cokama-tt-' . $key ] = (string) $value;
+			}
+			$out[ (string) $id ] = $tokens;
+		}
+
+		return $out;
 	}
 
 	/**
@@ -204,6 +224,7 @@ final class Admin {
 		}
 
 		$settings = null !== $post ? $this->timetables->settings( $id ) : Config::timetable_defaults();
+		$warning  = Config::theme_warning( (string) $settings['theme'], (string) $settings['accent'] );
 		$venue    = null !== $post ? $this->timetables->venue( $id ) : '';
 		$editing  = $this->query_id( 'activity' );
 		$activity = $editing > 0 ? Activities::get( $editing ) : null;
@@ -240,8 +261,17 @@ final class Admin {
 		}
 		echo '</select></p>';
 
+		echo '<fieldset class="cokama-tt-themes"><legend>' . esc_html__( 'Theme', 'cokama-timetables' ) . '</legend><div class="cokama-tt-themes__grid">';
+		foreach ( Config::themes() as $theme_id => $theme ) {
+			echo '<label class="cokama-tt-theme"><input type="radio" name="settings[theme]" value="' . esc_attr( (string) $theme_id ) . '"' . checked( $settings['theme'], (string) $theme_id, false ) . ' /> ';
+			echo '<span class="cokama-tt-theme__card" aria-hidden="true"><span class="cokama-tt-theme__dot" style="background:' . esc_attr( (string) $theme['dot'] ) . '"></span></span> ';
+			echo '<span class="cokama-tt-theme__label">' . esc_html( (string) $theme['label'] ) . '</span></label>';
+		}
+		echo '</div></fieldset>';
+
 		echo '<p><label for="cokama-tt-accent">' . esc_html__( 'Accent colour', 'cokama-timetables' ) . '</label><br />';
 		echo '<input type="color" id="cokama-tt-accent" name="settings[accent]" value="' . esc_attr( (string) $settings['accent'] ) . '" /></p>';
+		echo '<p class="cokama-tt-contrast" data-cokama-contrast' . ( '' === $warning ? ' hidden' : '' ) . '>' . esc_html( $warning ) . '</p>';
 
 		foreach ( array(
 			'filters'      => __( 'Show the filter chips', 'cokama-timetables' ),
@@ -546,6 +576,14 @@ final class Admin {
 		}
 		echo '</select></p>';
 
+		echo '<fieldset class="cokama-tt-themes"><legend>' . esc_html__( 'Default theme for new timetables', 'cokama-timetables' ) . '</legend><div class="cokama-tt-themes__grid">';
+		foreach ( Config::themes() as $theme_id => $theme ) {
+			echo '<label class="cokama-tt-theme"><input type="radio" name="default_theme" value="' . esc_attr( (string) $theme_id ) . '"' . checked( (string) Config::get( 'default_theme', 'clean' ), (string) $theme_id, false ) . ' /> ';
+			echo '<span class="cokama-tt-theme__card" aria-hidden="true"><span class="cokama-tt-theme__dot" style="background:' . esc_attr( (string) $theme['dot'] ) . '"></span></span> ';
+			echo '<span class="cokama-tt-theme__label">' . esc_html( (string) $theme['label'] ) . '</span></label>';
+		}
+		echo '</div></fieldset>';
+
 		echo '<p><label for="cokama-tt-week">' . esc_html__( 'Week starts on', 'cokama-timetables' ) . '</label><br />';
 		echo '<select id="cokama-tt-week" name="week_starts">';
 		foreach ( array(
@@ -752,12 +790,14 @@ final class Admin {
 		$this->authorise();
 		check_admin_referer( 'cokama_tt_settings' );
 
-		$view = isset( $_POST['default_view'] ) ? sanitize_key( wp_unslash( (string) $_POST['default_view'] ) ) : 'list';
-		$week = isset( $_POST['week_starts'] ) ? (int) $_POST['week_starts'] : 1;
+		$view  = isset( $_POST['default_view'] ) ? sanitize_key( wp_unslash( (string) $_POST['default_view'] ) ) : 'list';
+		$week  = isset( $_POST['week_starts'] ) ? (int) $_POST['week_starts'] : 1;
+		$theme = isset( $_POST['default_theme'] ) ? sanitize_key( wp_unslash( (string) $_POST['default_theme'] ) ) : 'clean';
 
 		Config::update(
 			array(
 				'default_view'        => 'cards' === $view ? 'cards' : 'list',
+				'default_theme'       => Config::theme_id( $theme ),
 				'week_starts'         => 7 === $week ? 7 : 1,
 				'remove_on_uninstall' => ! empty( $_POST['remove_on_uninstall'] ),
 			)
@@ -824,7 +864,7 @@ final class Admin {
 	 */
 	private function posted_settings( array $raw ) {
 		$clean = array();
-		foreach ( array( 'view', 'accent' ) as $key ) {
+		foreach ( array( 'view', 'accent', 'theme' ) as $key ) {
 			$clean[ $key ] = isset( $raw[ $key ] ) ? sanitize_text_field( (string) $raw[ $key ] ) : '';
 		}
 		foreach ( array( 'filters', 'today_button', 'happening', 'show_leader', 'show_phone', 'show_email', 'show_level', 'show_repeat', 'show_venue' ) as $key ) {

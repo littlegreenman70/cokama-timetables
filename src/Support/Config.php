@@ -7,6 +7,8 @@
 
 namespace Cokama\Timetables\Support;
 
+use Cokama\Timetables\Vendor\Cokama\Import\Theme\Theme;
+
 /**
  * One option row holds every plugin setting.
  */
@@ -40,6 +42,8 @@ final class Config {
 	public static function defaults() {
 		return array(
 			'default_view'        => 'list',
+			'default_theme'       => 'clean',
+			'default_accent'      => '',
 			'week_starts'         => 1,
 			'remove_on_uninstall' => false,
 		);
@@ -51,7 +55,10 @@ final class Config {
 	 * @return array<string,mixed>
 	 */
 	public static function timetable_defaults() {
+		$accent = self::hex( (string) self::get( 'default_accent', '' ), '' );
+
 		return array(
+			'theme'        => self::theme_id( (string) self::get( 'default_theme', 'clean' ) ),
 			'view'         => 'list',
 			'filters'      => true,
 			'today_button' => true,
@@ -62,8 +69,47 @@ final class Config {
 			'show_level'   => true,
 			'show_repeat'  => true,
 			'show_venue'   => true,
-			'accent'       => '#2271b1',
+			'accent'       => '' !== $accent ? $accent : self::theme_accent(),
 		);
+	}
+
+	/**
+	 * Themes offered in the picker.
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	public static function themes() {
+		return Theme::themes();
+	}
+
+	/**
+	 * A valid theme id.
+	 *
+	 * @param string $theme Theme id.
+	 * @return string
+	 */
+	public static function theme_id( $theme ) {
+		return Theme::resolve( $theme );
+	}
+
+	/**
+	 * Plain-English contrast warning for a theme and accent.
+	 *
+	 * @param string $theme  Theme id.
+	 * @param string $accent Accent colour.
+	 * @return string
+	 */
+	public static function theme_warning( $theme, $accent ) {
+		return Theme::warning( $theme, $accent );
+	}
+
+	/**
+	 * Accent colour to start from: the site theme's primary colour.
+	 *
+	 * @return string
+	 */
+	public static function theme_accent() {
+		return Theme::theme_accent( '#2271b1' );
 	}
 
 	/**

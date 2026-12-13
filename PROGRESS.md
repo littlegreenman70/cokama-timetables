@@ -25,3 +25,9 @@
 - Cormac looks at `.wordpress-org/contact-sheet.png` and says if anything looks wrong.
 - Cormac checks the plugin name on wordpress.org before submitting.
 - The Pro add-on can use the saved view and render hooks for several rooms, a week grid and clash warnings.
+
+## 1.2.21 design pass (prompt 05)
+- Done: Clean and Minimal looks, accent day bands, Today badge, split time column, soft level badges, inline SVG call/email buttons, card shadows, sticky phone filter bar.
+- Done: demo names no longer repeat the leader; smoke script takes `COKAMA_TT_SMOKE_EXTRA` and `COKAMA_TT_SMOKE_CORE`.
+- Done: screenshots 1 to 9 retaken with DOM assertions, plus a six-theme contact sheet.
+- Next: rebuild the zip and run Plugin Check.

@@ -17,3 +17,6 @@
 - **Screenshots hide only other plugins' notices.** A capture-only stylesheet hides Elementor's licence banner and the Complianz cookie bar. Real admin pages are not changed.
 
 - **Zips are stamped before they are written.** `bin/build-zip.sh` sets every staged file to one fixed timestamp and zips with `-X`, so two builds of the same tree produce the same SHA. Before this, every rebuild changed the hash and made the reported SHA unverifiable.
+- **Theme gallery shots use a local harness.** JupiterX sometimes renders the page with a zero-width content column right after load, which made element screenshots blank and flaky. The six theme images are the real shortcode output and the real `frontend.css`, rendered into a bare HTML page, so the pixels show the plugin, not the theme.
+- **Screenshot 04's white box was the theme's scroll-to-top button.** `.jupiterx-corner-buttons` is hidden by the capture-only stylesheet now; the WordPress admin menu and bar are untouched.
+- **Screenshot 08 shows the phone view with a day filter.** It was nearly identical to 04 before; it now proves the sticky filter bar and a filtered day on a 390 px viewport.

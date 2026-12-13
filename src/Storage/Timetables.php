@@ -226,8 +226,10 @@ final class Timetables {
 		$defaults = Config::timetable_defaults();
 		$accent   = Config::hex( isset( $raw['accent'] ) ? (string) $raw['accent'] : '', (string) $defaults['accent'] );
 		$view     = isset( $raw['view'] ) && array_key_exists( (string) $raw['view'], Config::views() ) ? (string) $raw['view'] : 'list';
+		$theme    = Config::theme_id( isset( $raw['theme'] ) ? (string) $raw['theme'] : 'clean' );
 
 		return array(
+			'theme'        => $theme,
 			'view'         => $view,
 			'filters'      => array_key_exists( 'filters', $raw ) ? ! empty( $raw['filters'] ) : $defaults['filters'],
 			'today_button' => array_key_exists( 'today_button', $raw ) ? ! empty( $raw['today_button'] ) : $defaults['today_button'],

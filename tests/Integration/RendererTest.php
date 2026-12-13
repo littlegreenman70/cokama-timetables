@@ -46,13 +46,17 @@ final class RendererTest extends PluginTestCase {
 
 		$html = $this->renderer->render( $timetable );
 
-		$this->assertStringContainsString( 'class="cokama-tt cokama-tt--list"', $html );
+		$this->assertStringContainsString( 'class="cokama-tt cokama-tt--list cokama-tt--theme-clean"', $html );
 		$this->assertStringContainsString( 'cokama-tt__venue', $html );
 		$this->assertStringContainsString( 'Main hall', $html );
 		$this->assertStringContainsString( 'cokama-tt__date', $html );
-		$this->assertStringContainsString( 'Today', $html );
+		$this->assertStringContainsString( 'cokama-tt__today-badge">Today</span>', $html );
+		$this->assertStringContainsString( '--cokama-tt-accent:#2271b1;', $html );
+		$this->assertStringContainsString( 'cokama-tt__start', $html );
+		$this->assertStringContainsString( 'cokama-tt__level--c0', $html );
+		$this->assertStringContainsString( '<svg class="cokama-tt__icon"', $html );
 		$this->assertStringContainsString( '<h4 class="cokama-tt__name">Yoga</h4>', $html );
-		$this->assertStringContainsString( '<time datetime=', $html );
+		$this->assertStringContainsString( '<time class="cokama-tt__start" datetime=', $html );
 		$this->assertStringContainsString( '1 hr 15 min', $html );
 		$this->assertStringContainsString( 'All welcome', $html );
 		$this->assertStringContainsString( 'Mary', $html );
@@ -108,6 +112,82 @@ final class RendererTest extends PluginTestCase {
 		$this->assertStringNotContainsString( 'cokama-tt__contact', $html );
 		$this->assertStringNotContainsString( 'cokama-tt__level', $html );
 		$this->assertStringNotContainsString( 'cokama-tt__more', $html );
+	}
+
+	/**
+	 * Every family theme renders, with its own class and tokens.
+	 *
+	 * @return void
+	 */
+	public function test_every_theme_renders() {
+		$timetable = $this->make_timetable();
+		$this->make_activity( $timetable, 'Yoga' );
+
+		foreach ( array( 'clean', 'minimal', 'striped', 'bold', 'dark', 'soft' ) as $theme ) {
+			$html = $this->renderer->render( $timetable, array( 'theme' => $theme ) );
+			$this->assertStringContainsString( 'cokama-tt--theme-' . $theme, $html, $theme );
+			$this->assertStringContainsString( '--cokama-tt-radius:', $html, $theme );
+		}
+
+		$dark = $this->renderer->render( $timetable, array( 'theme' => 'dark' ) );
+		$this->assertStringContainsString( '--cokama-tt-bg:#14181d;', $dark );
+		$this->assertStringContainsString( '--cokama-tt-text:#f2f4f7;', $dark );
+	}
+
+	/**
+	 * A per-placement theme override does not change the saved theme.
+	 *
+	 * @return void
+	 */
+	public function test_theme_override_is_not_saved() {
+		$timetable = $this->make_timetable();
+		$this->make_activity( $timetable, 'Chess' );
+
+		$this->renderer->render( $timetable, array( 'theme' => 'bold' ) );
+
+		$stored = $this->timetables->settings( $timetable );
+		$this->assertSame( 'clean', $stored['theme'] );
+	}
+
+	/**
+	 * An unknown theme falls back to clean.
+	 *
+	 * @return void
+	 */
+	public function test_unknown_theme_falls_back_to_clean() {
+		$timetable = $this->make_timetable();
+		$this->make_activity( $timetable, 'Chess' );
+
+		$html = $this->renderer->render( $timetable, array( 'theme' => 'neon' ) );
+
+		$this->assertStringContainsString( 'cokama-tt--theme-clean', $html );
+	}
+
+	/**
+	 * The shortcode accepts a theme attribute.
+	 *
+	 * @return void
+	 */
+	public function test_shortcode_theme_attribute() {
+		$timetable = $this->make_timetable();
+		$this->make_activity( $timetable, 'Chess' );
+
+		$html = do_shortcode( '[cokama_timetable id="' . $timetable . '" theme="dark"]' );
+
+		$this->assertStringContainsString( 'cokama-tt--theme-dark', $html );
+	}
+
+	/**
+	 * Level badges use the fixed family colours.
+	 *
+	 * @return void
+	 */
+	public function test_level_badge_colours() {
+		$this->assertSame( 'cokama-tt__level--c0', Renderer::level_class( 'All welcome' ) );
+		$this->assertSame( 'cokama-tt__level--c1', Renderer::level_class( 'Beginners' ) );
+		$this->assertSame( 'cokama-tt__level--c2', Renderer::level_class( 'Intermediate' ) );
+		$this->assertSame( 'cokama-tt__level--c3', Renderer::level_class( 'Advanced' ) );
+		$this->assertMatchesRegularExpression( '/^cokama-tt__level--c[0-5]$/', Renderer::level_class( 'Mixed ability' ) );
 	}
 
 	/**

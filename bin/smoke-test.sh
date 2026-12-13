@@ -10,6 +10,13 @@
 # timetable, checks the debug log, then uninstalls with data removal enabled
 # and fails if the uninstall produces any fatal error.
 #
+# Options:
+#   COKAMA_TT_SMOKE_EXTRA  tar.gz of extra plugins, or one plugin folder, used
+#                          while the extra plugin is not on wordpress.org yet.
+#   COKAMA_TT_SMOKE_CORE   WordPress core folder mounted over /usr/src/wordpress,
+#                          for the PHP 7.4 image which ships WordPress 6.1.1.
+#   COKAMA_TT_SMOKE_PORT   Host port for the test site (default 8898).
+#
 # Docker is required. Nothing is written outside the containers.
 
 set -euo pipefail
@@ -88,7 +95,40 @@ tar -C "${ROOT}" \
 	-cf - . | docker exec -i "${WEB}" tar -xf - -C "${WP_PATH}/wp-content/plugins/${PLUGIN}"
 
 echo "== PHP ${VERSION}: activating alongside Elementor and Cokama Spreadsheet Tables =="
-wp_cli plugin install elementor cokama-spreadsheet-tables --activate --allow-root >/dev/null
+#
+# Extra plugins, in order of preference:
+#   1. COKAMA_TT_SMOKE_EXTRA: a tar.gz of plugin folders, or one plugin folder
+#      (used while Cokama Spreadsheet Tables is not on wordpress.org yet).
+#   2. The sibling ../cokama-spreadsheet-tables working copy, when present.
+#   3. wordpress.org, which is where they live after release.
+#
+if [ -n "${COKAMA_TT_SMOKE_EXTRA:-}" ]; then
+	if [ -d "${COKAMA_TT_SMOKE_EXTRA}" ]; then
+		EXTRA_NAME="$(basename "${COKAMA_TT_SMOKE_EXTRA}")"
+		docker exec "${WEB}" mkdir -p "${WP_PATH}/wp-content/plugins/${EXTRA_NAME}"
+		tar -C "${COKAMA_TT_SMOKE_EXTRA}" \
+			--exclude='.git' --exclude='node_modules' --exclude='vendor' \
+			--exclude='test-results' --exclude='tests/wordpress' \
+			-cf - . | docker exec -i "${WEB}" tar -xf - -C "${WP_PATH}/wp-content/plugins/${EXTRA_NAME}"
+	else
+		docker exec -i "${WEB}" tar -xzf - -C "${WP_PATH}/wp-content/plugins" < "${COKAMA_TT_SMOKE_EXTRA}"
+	fi
+	wp_cli plugin install elementor --activate --allow-root >/dev/null
+	if [ "${EXTRA_NAME:-}" != "" ]; then
+		wp_cli plugin activate "${EXTRA_NAME}" --allow-root
+	fi
+elif [ -d "${ROOT}/../cokama-spreadsheet-tables" ]; then
+	SIBLING="$(cd "${ROOT}/../cokama-spreadsheet-tables" && pwd)"
+	docker exec "${WEB}" mkdir -p "${WP_PATH}/wp-content/plugins/cokama-spreadsheet-tables"
+	tar -C "${SIBLING}" \
+		--exclude='.git' --exclude='node_modules' --exclude='vendor' \
+		--exclude='test-results' --exclude='tests/wordpress' \
+		-cf - . | docker exec -i "${WEB}" tar -xf - -C "${WP_PATH}/wp-content/plugins/cokama-spreadsheet-tables"
+	wp_cli plugin install elementor --activate --allow-root >/dev/null
+	wp_cli plugin activate cokama-spreadsheet-tables --allow-root
+else
+	wp_cli plugin install elementor cokama-spreadsheet-tables --activate --allow-root >/dev/null
+fi
 wp_cli plugin activate "${PLUGIN}" --allow-root
 
 echo "== PHP ${VERSION}: importing the Newtownpark demo and rendering it =="

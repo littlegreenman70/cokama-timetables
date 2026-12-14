@@ -251,6 +251,7 @@ final class Renderer {
 						'session'  => $session,
 						'start'    => $session['start'],
 						'end'      => $session['end'],
+						'date'     => $ymd,
 						'repeat'   => Schedule::label( $session, $next ),
 					);
 				}

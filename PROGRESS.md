@@ -50,3 +50,7 @@
 
 - Done: added the generic hooks and `Cokama\Timetables\Api` surface used by Timetables Pro; documented in `docs/hooks.md`.
 - Done: added integration coverage for the API, hooks, shortcode attributes and engine CSV reader.
+
+## Prompt 09 (continued)
+
+- Done: session items now pass the occurrence `date` to `cokama_tt_session_extra`, with a free integration test and a docs note. Rebuilt the free zip and re-ran tests.

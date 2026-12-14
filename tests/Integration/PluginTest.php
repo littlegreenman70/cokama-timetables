@@ -108,6 +108,32 @@ final class PluginTest extends PluginTestCase {
 	}
 
 	/**
+	 * The session extra hook receives the occurrence date for calendar add-ons.
+	 *
+	 * @return void
+	 */
+	public function test_session_extra_receives_the_occurrence_date() {
+		$timetable = $this->make_timetable();
+		$this->make_activity( $timetable, 'Calendar class' );
+
+		$received = '';
+		add_filter(
+			'cokama_tt_session_extra',
+			static function ( $extra, $item ) use ( &$received ) {
+				$received = isset( $item['date'] ) ? $item['date'] : '';
+				return $extra;
+			},
+			10,
+			3
+		);
+
+		$renderer = new \Cokama\Timetables\Frontend\Renderer( $this->timetables );
+		$renderer->render( $timetable );
+
+		$this->assertSame( current_time( 'Y-m-d' ), $received );
+	}
+
+	/**
 	 * An add-on can add a view and take over rendering.
 	 *
 	 * @return void

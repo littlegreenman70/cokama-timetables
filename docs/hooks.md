@@ -44,7 +44,8 @@ add_filter( 'cokama_tt_render', function ( $html, $id, $settings, $rows, $activi
 
 ### `cokama_tt_session_extra`
 
-Add markup inside one session row or card.
+Add markup inside one session row or card. The item contains the activity,
+session and repeat label, plus the occurrence date in `date` (`Y-m-d`).
 
 ```php
 add_filter( 'cokama_tt_session_extra', function ( $extra, $item, $settings ) {

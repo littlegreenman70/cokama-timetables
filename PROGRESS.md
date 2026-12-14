@@ -30,4 +30,5 @@
 - Done: Clean and Minimal looks, accent day bands, Today badge, split time column, soft level badges, inline SVG call/email buttons, card shadows, sticky phone filter bar.
 - Done: demo names no longer repeat the leader; smoke script takes `COKAMA_TT_SMOKE_EXTRA` and `COKAMA_TT_SMOKE_CORE`.
 - Done: screenshots 1 to 9 retaken with DOM assertions, plus a six-theme contact sheet.
+- Done: CI apt step no longer depends on the Microsoft index.
 - Next: rebuild the zip and run Plugin Check.

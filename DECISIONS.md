@@ -20,3 +20,4 @@
 - **Theme gallery shots use a local harness.** JupiterX sometimes renders the page with a zero-width content column right after load, which made element screenshots blank and flaky. The six theme images are the real shortcode output and the real `frontend.css`, rendered into a bare HTML page, so the pixels show the plugin, not the theme.
 - **Screenshot 04's white box was the theme's scroll-to-top button.** `.jupiterx-corner-buttons` is hidden by the capture-only stylesheet now; the WordPress admin menu and bar are untouched.
 - **Screenshot 08 shows the phone view with a day filter.** It was nearly identical to 04 before; it now proves the sticky filter bar and a filtered day on a 390 px viewport.
+- **CI drops the Microsoft apt index before installing Subversion.** Same runner apt 403 as the other 1.2.21 repos.

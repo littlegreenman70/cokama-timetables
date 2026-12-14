@@ -91,7 +91,7 @@
 .cokama-tt__chip:hover,
 .cokama-tt__today:hover {
 	border-color: var(--cokama-tt-accent);
-	color: var(--cokama-tt-accent);
+	color: var(--cokama-tt-accent-ink, var(--cokama-tt-accent));
 }
 
 .cokama-tt__chip.is-active {
@@ -147,6 +147,12 @@
 
 .cokama-tt__date-text {
 	color: var(--cokama-tt-heading);
+}
+
+/* Bold uses the accent as the whole day band, so its heading needs the
+   contrasting accent-text colour instead of the accent heading colour. */
+.cokama-tt--theme-bold .cokama-tt__date-text {
+	color: var(--cokama-tt-accent-text);
 }
 
 .cokama-tt__today-badge {
@@ -324,7 +330,7 @@
 	background: var(--cokama-tt-button-bg);
 	border: var(--cokama-tt-border-width) solid var(--cokama-tt-button-border);
 	border-radius: 999px;
-	color: var(--cokama-tt-accent);
+	color: var(--cokama-tt-accent-ink, var(--cokama-tt-accent));
 	display: inline-flex;
 	font-size: 0.88em;
 	gap: 0.35rem;
@@ -347,7 +353,7 @@
 }
 
 .cokama-tt__more summary {
-	color: var(--cokama-tt-accent);
+	color: var(--cokama-tt-accent-ink, var(--cokama-tt-accent));
 	cursor: pointer;
 	display: inline-block;
 	font-size: 0.9em;
@@ -360,6 +366,11 @@
 	font-size: 0.925em;
 	margin-top: 0.4rem;
 	max-width: 46em;
+}
+
+.cokama-tt__description a {
+	color: var(--cokama-tt-accent-ink, var(--cokama-tt-accent));
+	text-decoration: underline;
 }
 
 .cokama-tt__description p:first-child {

@@ -21,3 +21,7 @@
 - **Screenshot 04's white box was the theme's scroll-to-top button.** `.jupiterx-corner-buttons` is hidden by the capture-only stylesheet now; the WordPress admin menu and bar are untouched.
 - **Screenshot 08 shows the phone view with a day filter.** It was nearly identical to 04 before; it now proves the sticky filter bar and a filtered day on a 390 px viewport.
 - **CI drops the Microsoft apt index before installing Subversion.** Same runner apt 403 as the other 1.2.21 repos.
+- 2026-12-14: Bold's whole day band is accent ink, so the day heading uses `accent-text` rather than the accent heading token.
+- 2026-12-14: Dark contact buttons use the theme's dark surface ink and border tokens, raising contrast to 13:1.
+- 2026-12-14: Demo phone numbers are shown with spaces so the 10-digit timestamp guard does not confuse a realistic phone number with an E2E artefact.
+- 2026-12-14: Theme screenshots are clipped to the top 1000 px of the real timetable page so the gallery stays readable instead of showing an 8000 px page.

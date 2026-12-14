@@ -11,6 +11,7 @@ use Cokama\Timetables\Frontend\Block;
 use Cokama\Timetables\Frontend\Renderer;
 use Cokama\Timetables\Storage\Activities;
 use Cokama\Timetables\Storage\Timetables;
+use Cokama\Timetables\Vendor\Cokama\Import\Theme\Theme;
 
 /**
  * Markup, escaping, overrides, shortcode and block.
@@ -275,6 +276,52 @@ final class RendererTest extends PluginTestCase {
 
 		$this->assertStringContainsString( 'cokama-tt--empty', $html );
 		$this->assertStringContainsString( 'Nothing is scheduled', $html );
+	}
+
+	/**
+	 * Heading, buttons and badges pass AA for every theme and accent; Bold's
+	 * day heading uses accent-text on its accent band.
+	 *
+	 * @return void
+	 */
+	public function test_theme_text_buttons_and_badges_pass_aa() {
+		$css = (string) file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/frontend.css' );
+		$this->assertStringContainsString( '.cokama-tt--theme-bold .cokama-tt__date-text', $css );
+		$this->assertMatchesRegularExpression( '/\.cokama-tt--theme-bold \.cokama-tt__date-text\s*\{[^}]*color:\s*var\(--cokama-tt-accent-text\)/s', $css );
+		$this->assertStringContainsString( 'color: var(--cokama-tt-accent-ink, var(--cokama-tt-accent));', $css );
+		$fixed = array(
+			array( '#17456e', '#e7f1fb' ),
+			array( '#14532d', '#e6f4ea' ),
+			array( '#6b3d00', '#fdf1dc' ),
+			array( '#7c1d1d', '#fdeaea' ),
+			array( '#3f2a75', '#f1ecfb' ),
+			array( '#0f4a48', '#e3f5f4' ),
+		);
+		foreach ( array( 'clean', 'minimal', 'striped', 'bold', 'dark', 'soft' ) as $id ) {
+			foreach ( array( Theme::DEFAULT_ACCENT, '#ffe066' ) as $accent ) {
+				$tokens  = Theme::tokens( $id, $accent );
+				$page    = 'transparent' === $tokens['bg'] ? '#ffffff' : $tokens['bg'];
+				$surface = 'transparent' === $tokens['surface'] ? $page : $tokens['surface'];
+				$header  = 'transparent' === $tokens['header-bg'] ? $page : $tokens['header-bg'];
+				$button  = 'transparent' === $tokens['button-bg'] ? $surface : $tokens['button-bg'];
+				$badge   = 'transparent' === $tokens['badge-bg'] ? $surface : $tokens['badge-bg'];
+				$pairs   = array(
+					'body'        => array( $tokens['text'], $surface ),
+					'muted'       => array( $tokens['muted'], $surface ),
+					'heading'     => array( 'bold' === $id ? $tokens['accent-text'] : ( isset( $tokens['heading'] ) ? $tokens['heading'] : $tokens['text'] ), $header ),
+					'badge'       => array( $tokens['badge-text'], $badge ),
+					'contact'     => array( $tokens['accent-ink'], $button ),
+					'active chip' => array( $tokens['accent-text'], $tokens['accent'] ),
+				);
+				foreach ( $pairs as $label => $pair ) {
+					$ratio = Theme::contrast( $pair[0], $pair[1] );
+					$this->assertGreaterThanOrEqual( Theme::AA, $ratio, $id . ' ' . $accent . ' ' . $label . ' = ' . round( $ratio, 2 ) );
+				}
+			}
+		}
+		foreach ( $fixed as $pair ) {
+			$this->assertGreaterThanOrEqual( Theme::AA, Theme::contrast( $pair[0], $pair[1] ), $pair[0] . ' on ' . $pair[1] );
+		}
 	}
 
 	/**

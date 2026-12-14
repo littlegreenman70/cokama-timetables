@@ -30,16 +30,20 @@ const FORBIDDEN = [
 	'.notice:not(.cokama-notice)',
 	'.elementor-license-banner',
 	'#elementor-notice-bar',
+	'.e-notice-bar',
+	'[class*="elementor-license"]',
+	'[id*="elementor-notice"]',
 	'.jupiterx-corner-buttons'
 ];
 
 const CAPTURE_CSS = [
 	'[class*="cmplz"]{display:none!important}',
-	'.e-notice{display:none!important}',
+	'.e-notice,.e-notice-bar{display:none!important}',
 	'#e-admin-top-bar .e-admin-top-bar__notice{display:none!important}',
 	'.notice:not(.cokama-notice){display:none!important}',
-	'.elementor-license-banner,#elementor-notice-bar{display:none!important}',
-	'.jupiterx-corner-buttons{display:none!important}'
+	'.elementor-license-banner,#elementor-notice-bar,.e-notice-bar,[class*="elementor-license"],[id*="elementor-notice"]{display:none!important}',
+	'.jupiterx-corner-buttons{display:none!important}',
+	'.yoast-issue-counter,[class*="yoast-issue-counter"],#wpadminbar .wpseo-score-icon{display:none!important}'
 ].join('\n');
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -59,6 +63,54 @@ function timetable_id() {
 
 async function prepare(page) {
 	await page.addStyleTag({ content: CAPTURE_CSS });
+}
+
+
+async function assertNoUnwantedContent(page) {
+	const problems = await page.evaluate(() => {
+		const visible = (node) => {
+			const style = window.getComputedStyle(node);
+			const box = node.getBoundingClientRect();
+			return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0' && box.width > 0 && box.height > 0;
+		};
+		const badText = [];
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		let node;
+		while ((node = walker.nextNode())) {
+			const text = (node.nodeValue || '').trim();
+			if (!text || !node.parentElement || !visible(node.parentElement)) {
+				continue;
+			}
+			if (/Activate Your License|Activate your license/i.test(text) || /E2E|\d{10}/.test(text)) {
+				badText.push(text.slice(0, 160));
+			}
+		}
+		const pink = [];
+		document.querySelectorAll('body *').forEach((element) => {
+			if (!visible(element)) {
+				return;
+			}
+			const bg = window.getComputedStyle(element).backgroundColor || '';
+			const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?\)/);
+			if (!match) {
+				return;
+			}
+			const r = Number(match[1]);
+			const g = Number(match[2]);
+			const alpha = match[4] === undefined ? 1 : Number(match[4]);
+			if (alpha > 0.05 && r > 180 && g < 80) {
+				pink.push(element.tagName + '.' + element.className + ' ' + bg);
+			}
+		});
+		return { badText, pink };
+	});
+	if (problems.badText.length) {
+		throw new Error('Unwanted visible text: ' + problems.badText.join(' | '));
+	}
+	if (problems.pink.length) {
+		throw new Error('Pink/magenta background visible: ' + problems.pink.slice(0, 8).join(' | '));
+	}
+	console.log('  CHECK no E2E/timestamps and no pink licence bar');
 }
 
 async function assertClean(page) {
@@ -112,6 +164,7 @@ async function assertClean(page) {
 async function shot(page, name, options) {
 	await prepare(page);
 	await assertClean(page);
+	await assertNoUnwantedContent(page);
 	await page.waitForTimeout(350);
 	await page.screenshot(Object.assign({ path: path.join(OUT, name), fullPage: false }, options || {}));
 	console.log('shot', name);
@@ -126,6 +179,8 @@ async function shot(page, name, options) {
 			wp(['plugin', 'deactivate', 'complianz-gdpr']);
 			complianzWasActive = true;
 		}
+
+		wp(['eval', '$n=0; foreach (get_posts(array("post_type"=>"any","post_status"=>"any","posts_per_page"=>-1)) as $p) { if (preg_match("/E2E|[0-9]{10}/i", $p->post_title)) { wp_delete_post($p->ID, true); $n++; } } echo "Deleted $n test post(s).";']);
 
 		const admin = await browser.newContext({ viewport: { width: 1440, height: 1000 }, ignoreHTTPSErrors: true, storageState: AUTH });
 		const page = await admin.newPage();

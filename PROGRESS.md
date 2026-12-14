@@ -32,3 +32,9 @@
 - Done: screenshots 1 to 9 retaken with DOM assertions, plus a six-theme contact sheet.
 - Done: CI apt step no longer depends on the Microsoft index.
 - Next: rebuild the zip and run Plugin Check.
+## Prompt 07
+
+- Done: Bold day heading uses accent-text (5.17:1 against the accent band); Dark phone/email buttons are 13:1 on the dark surface; description links are readable.
+- Done: contrast test covers text, buttons and badges across all six themes; theme screenshots refreshed from real pages.
+- Done: demo fixture phone formatted with spaces so no 10-digit sequence appears; capture asserts no `E2E` or 10-digit visible text and no pink licence bar.
+- Done: contact sheets rebuilt, smoke script fixes, zip rebuilt.

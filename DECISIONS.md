@@ -26,6 +26,6 @@
 - 2026-12-14: Demo phone numbers are shown with spaces so the 10-digit timestamp guard does not confuse a realistic phone number with an E2E artefact.
 - 2026-12-14: Theme screenshots are clipped to the top 1000 px of the real timetable page so the gallery stays readable instead of showing an 8000 px page.
 - 2026-12-14: The "Happening now" badge is an inline-flex pill with centred text, under 28 px tall; Playwright asserts its height and centre offset.
-- 2026-12-14: Capture guard fails on any fixed or sticky overlay outside the plugin root over the timetable, or "Accept"/"cookie" text outside the plugin, so the non-Complianz cookie box cannot reappear in theme shots.
+- 2026-12-14: Capture guard fails on any fixed or sticky overlay outside the plugin root over the timetable, or "Accept"/"cookie" text outside the plugin, so the cookie box cannot reappear in theme shots. The phrase comes from Complianz (`#cmplz-cookiebanner-1-optin`), so the capture step deactivates Complianz and the generic guard catches any banner even if another plugin prints one.
 - 2026-12-14: wordpress.org assets use the Cokama footer green `#2D6A4F` (computed footer background `rgb(45, 106, 79)` on local www.cokama.new), white name and mint tagline. The 1544 banner name measures 75.6 px; contrast is 6.39:1 for the name and 5.56:1 for the tagline.
 - 2026-12-14: Readme screenshot captions now list nine images: 8 is the phone day filter and 9 is the Elementor widget.

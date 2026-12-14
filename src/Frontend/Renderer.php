@@ -53,6 +53,8 @@ final class Renderer {
 				'view'    => '',
 				'day'     => '',
 				'level'   => '',
+				'room'    => '',
+				'screen'  => '',
 				'filters' => '',
 				'today'   => '',
 				'theme'   => '',
@@ -72,6 +74,8 @@ final class Renderer {
 				'view'    => $atts['view'],
 				'day'     => $atts['day'],
 				'level'   => $atts['level'],
+				'room'    => $atts['room'],
+				'screen'  => $atts['screen'],
 				'filters' => $atts['filters'],
 				'today'   => $atts['today'],
 				'theme'   => $atts['theme'],
@@ -94,6 +98,19 @@ final class Renderer {
 
 		$settings = $this->settings( $id, $overrides );
 		$activity = Activities::for_timetable( $id );
+
+		/**
+		 * Filter the activities shown for one timetable placement.
+		 *
+		 * The free plugin leaves the list unchanged. A Pro add-on uses this to
+		 * narrow the timetable to one room or category before rendering.
+		 *
+		 * @param array<int,array<string,mixed>> $activity Activities.
+		 * @param int                            $id       Timetable id.
+		 * @param array<string,mixed>            $settings Display settings.
+		 */
+		$activity = apply_filters( 'cokama_tt_activities', $activity, $id, $settings );
+		$activity = is_array( $activity ) ? $activity : array();
 		$rows     = $this->rows( $activity );
 
 		/**
@@ -148,7 +165,7 @@ final class Renderer {
 		}
 
 		if ( $settings['filters'] ) {
-			$html .= $this->filters( $rows, $day_filter, $level_filter, (bool) $settings['today_button'] );
+			$html .= $this->filters( $rows, $day_filter, $level_filter, (bool) $settings['today_button'], $settings );
 		} elseif ( $settings['today_button'] ) {
 			$html .= '<div class="cokama-tt__bar"><button type="button" class="cokama-tt__today" data-cokama-today>' . esc_html__( 'Today', 'cokama-timetables' ) . '</button></div>';
 		}
@@ -190,6 +207,12 @@ final class Renderer {
 		}
 		if ( isset( $overrides['theme'] ) && Theme::is_theme( (string) $overrides['theme'] ) ) {
 			$settings['theme'] = (string) $overrides['theme'];
+		}
+		if ( isset( $overrides['room'] ) && '' !== (string) $overrides['room'] ) {
+			$settings['room'] = sanitize_title( (string) $overrides['room'] );
+		}
+		if ( isset( $overrides['screen'] ) && '' !== (string) $overrides['screen'] ) {
+			$settings['screen'] = $this->truthy( (string) $overrides['screen'] );
 		}
 
 		return $settings;
@@ -269,9 +292,10 @@ final class Renderer {
 	 * @param string                         $day_filter   Initial day.
 	 * @param string                         $level_filter Initial level.
 	 * @param bool                           $today        Show the Today button.
+	 * @param array<string,mixed>            $settings     Display settings.
 	 * @return string
 	 */
-	private function filters( array $rows, $day_filter, $level_filter, $today ) {
+	private function filters( array $rows, $day_filter, $level_filter, $today, array $settings = array() ) {
 		$levels = array();
 		foreach ( $rows as $row ) {
 			foreach ( $row['items'] as $item ) {
@@ -300,6 +324,22 @@ final class Renderer {
 				$html     .= '<button type="button" class="cokama-tt__chip' . ( $is_active ? ' is-active' : '' ) . '" data-value="' . esc_attr( $slug ) . '" aria-pressed="' . ( $is_active ? 'true' : 'false' ) . '">' . esc_html( $label ) . '</button>';
 			}
 			$html .= '</div>';
+		}
+
+		/**
+		 * Add extra filter chip groups, for example room chips from a Pro add-on.
+		 *
+		 * Return markup for one or more `.cokama-tt__chips` groups. Each group
+		 * needs a `data-cokama-filter` name that matches an attribute placed on
+		 * each session through `cokama_tt_session_attrs`.
+		 *
+		 * @param string                         $extra    Extra HTML, empty by default.
+		 * @param array<int,array<string,mixed>> $rows     Rows.
+		 * @param array<string,mixed>            $settings Display settings.
+		 */
+		$extra = apply_filters( 'cokama_tt_filter_chips', '', $rows, $settings );
+		if ( is_string( $extra ) && '' !== $extra ) {
+			$html .= $extra;
 		}
 
 		if ( $today ) {
@@ -353,7 +393,29 @@ final class Renderer {
 		$name     = '' !== (string) $activity['name'] ? (string) $activity['name'] : __( 'Untitled activity', 'cokama-timetables' );
 		$duration = Schedule::duration( $item['start'], $item['end'] );
 
-		$html  = '<li class="cokama-tt__session" data-level="' . esc_attr( sanitize_title( $level ) ) . '" data-start="' . esc_attr( $item['start'] ) . '" data-end="' . esc_attr( $item['end'] ) . '" data-is-today="' . ( $is_today ? '1' : '0' ) . '">';
+		/**
+		 * Extra attributes for one session row or card.
+		 *
+		 * Return an associative array of attribute name to value, for example
+		 * `array( 'data-room' => 'main-hall' )`. Values are escaped here.
+		 *
+		 * @param array<string,string> $attrs    Attributes, empty by default.
+		 * @param array<string,mixed>  $item     Session item.
+		 * @param array<string,mixed>  $settings Settings.
+		 */
+		$extra_attrs = apply_filters( 'cokama_tt_session_attrs', array(), $item, $settings );
+		$attrs_html  = '';
+		if ( is_array( $extra_attrs ) ) {
+			foreach ( $extra_attrs as $attr_name => $attr_value ) {
+				$attr_name = preg_replace( '/[^a-zA-Z0-9_\-:]/', '', (string) $attr_name );
+				if ( '' === $attr_name || '' === (string) $attr_value ) {
+					continue;
+				}
+				$attrs_html .= ' ' . $attr_name . '="' . esc_attr( (string) $attr_value ) . '"';
+			}
+		}
+
+		$html  = '<li class="cokama-tt__session" data-level="' . esc_attr( sanitize_title( $level ) ) . '" data-start="' . esc_attr( $item['start'] ) . '" data-end="' . esc_attr( $item['end'] ) . '" data-is-today="' . ( $is_today ? '1' : '0' ) . '"' . $attrs_html . '>';
 		$html .= '<div class="cokama-tt__now-row" hidden><span class="cokama-tt__now" hidden>' . esc_html__( 'Happening now', 'cokama-timetables' ) . '</span></div>';
 		$html .= '<p class="cokama-tt__time">';
 		$html .= '<span class="cokama-tt__span"><time class="cokama-tt__start" datetime="' . esc_attr( (string) $date . 'T' . $item['start'] ) . '">' . esc_html( Schedule::time_label( $item['start'] ) ) . '</time>';

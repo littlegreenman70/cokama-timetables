@@ -45,3 +45,8 @@
 - Done: capture guard rejects any outside fixed/sticky overlay or cookie text; theme shots retaken clean without the non-Complianz cookie box.
 - Done: `.wordpress-org/` assets built by `bin/build-assets.sh` with dimensions, vector and contrast assertions; assets contact sheet built.
 - Done: readme screenshot 8/9 captions corrected; zip rebuilt and verified. Docker smoke remains the cloud step.
+
+## Prompt 09
+
+- Done: added the generic hooks and `Cokama\Timetables\Api` surface used by Timetables Pro; documented in `docs/hooks.md`.
+- Done: added integration coverage for the API, hooks, shortcode attributes and engine CSV reader.

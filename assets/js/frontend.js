@@ -22,8 +22,10 @@
 
 	function Filter(root) {
 		this.root = root;
-		this.day = root.getAttribute('data-day') || '';
-		this.level = root.getAttribute('data-level') || '';
+		this.filters = {
+			day: root.getAttribute('data-day') || '',
+			level: root.getAttribute('data-level') || ''
+		};
 		this.noMatch = root.querySelector('.cokama-tt__no-match');
 	}
 
@@ -36,12 +38,9 @@
 				if (!chip || !group.contains(chip)) {
 					return;
 				}
+				var name = group.getAttribute('data-cokama-filter') || 'level';
 				var value = chip.getAttribute('data-value') || '';
-				if (group.getAttribute('data-cokama-filter') === 'day') {
-					self.day = value;
-				} else {
-					self.level = value;
-				}
+				self.filters[name] = value;
 				each(group, '[data-value]', function (other) {
 					var active = other === chip;
 					other.classList.toggle('is-active', active);
@@ -57,17 +56,29 @@
 	Filter.prototype.apply = function () {
 		var self = this;
 		var anyVisible = false;
+		var day = this.filters.day || '';
+		var extra = [];
+		Object.keys(this.filters).forEach(function (name) {
+			if (name !== 'day' && self.filters[name]) {
+				extra.push(name);
+			}
+		});
 
 		each(this.root, '.cokama-tt__day', function (section) {
 			var date = section.getAttribute('data-date') || '';
 			var weekday = section.getAttribute('data-day') || '';
-			var dayOk = '' === self.day || self.day === date || self.day === weekday;
+			var dayOk = '' === day || day === date || day === weekday;
 			var shown = 0;
 
 			each(section, '.cokama-tt__session', function (session) {
-				var level = session.getAttribute('data-level') || '';
-				var levelOk = '' === self.level || level === self.level;
-				var visible = dayOk && levelOk;
+				var visible = dayOk;
+				extra.forEach(function (name) {
+					var wanted = self.filters[name];
+					var actual = session.getAttribute('data-' + name) || '';
+					if (wanted && actual !== wanted) {
+						visible = false;
+					}
+				});
 				session.hidden = !visible;
 				if (visible) {
 					shown += 1;

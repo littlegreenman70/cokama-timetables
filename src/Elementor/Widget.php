@@ -236,18 +236,27 @@ final class Widget extends \Elementor\Widget_Base {
 			return;
 		}
 
+		$overrides = array(
+			'view'    => isset( $settings['cokama_tt_view'] ) ? (string) $settings['cokama_tt_view'] : '',
+			'theme'   => isset( $settings['cokama_tt_theme'] ) ? (string) $settings['cokama_tt_theme'] : '',
+			'day'     => isset( $settings['cokama_tt_day'] ) ? (string) $settings['cokama_tt_day'] : '',
+			'level'   => isset( $settings['cokama_tt_level'] ) ? (string) $settings['cokama_tt_level'] : '',
+			'room'    => isset( $settings['cokama_tt_room'] ) ? (string) $settings['cokama_tt_room'] : '',
+			'screen'  => isset( $settings['cokama_tt_screen'] ) ? (string) $settings['cokama_tt_screen'] : '',
+			'filters' => isset( $settings['cokama_tt_filters'] ) ? (string) $settings['cokama_tt_filters'] : '',
+			'today'   => isset( $settings['cokama_tt_today'] ) ? (string) $settings['cokama_tt_today'] : '',
+		);
+
+		/**
+		 * Filter the per-placement overrides passed to the renderer.
+		 *
+		 * @param array<string,mixed> $overrides Overrides.
+		 * @param array<string,mixed> $settings  Widget settings.
+		 */
+		$overrides = (array) apply_filters( 'cokama_tt_elementor_overrides', $overrides, $settings );
+
 		echo wp_kses(
-			$this->renderer->render(
-				$id,
-				array(
-					'view'    => isset( $settings['cokama_tt_view'] ) ? (string) $settings['cokama_tt_view'] : '',
-					'theme'   => isset( $settings['cokama_tt_theme'] ) ? (string) $settings['cokama_tt_theme'] : '',
-					'day'     => isset( $settings['cokama_tt_day'] ) ? (string) $settings['cokama_tt_day'] : '',
-					'level'   => isset( $settings['cokama_tt_level'] ) ? (string) $settings['cokama_tt_level'] : '',
-					'filters' => isset( $settings['cokama_tt_filters'] ) ? (string) $settings['cokama_tt_filters'] : '',
-					'today'   => isset( $settings['cokama_tt_today'] ) ? (string) $settings['cokama_tt_today'] : '',
-				)
-			),
+			$this->renderer->render( $id, $overrides ),
 			Renderer::allowed_html()
 		);
 	}

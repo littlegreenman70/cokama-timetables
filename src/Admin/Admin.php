@@ -150,6 +150,14 @@ final class Admin {
 			case 'settings':
 				$this->render_settings();
 				break;
+			case 'import':
+				/**
+				 * Render an add-on import screen in place of the timetable list.
+				 *
+				 * The add-on is responsible for its own capability and nonce checks.
+				 */
+				do_action( 'cokama_tt_import_screen' );
+				break;
 			default:
 				$this->render_list();
 				break;
@@ -168,7 +176,12 @@ final class Admin {
 		echo '<h1 class="wp-heading-inline">' . esc_html__( 'Timetables', 'cokama-timetables' ) . '</h1> ';
 		echo '<a class="page-title-action" href="' . esc_url( $this->url( 'new' ) ) . '">' . esc_html__( 'Add timetable', 'cokama-timetables' ) . '</a> ';
 		echo '<a class="page-title-action" href="' . esc_url( $this->url( 'settings' ) ) . '">' . esc_html__( 'Settings', 'cokama-timetables' ) . '</a>';
+		/**
+		 * Add extra action buttons beside Add timetable and Settings.
+		 */
+		do_action( 'cokama_tt_list_actions' );
 		$this->notice();
+		$this->admin_notices_hook();
 
 		if ( empty( $timetables ) ) {
 			echo '<div class="cokama-tt-empty">';
@@ -238,6 +251,7 @@ final class Admin {
 		echo '<h1 class="wp-heading-inline">' . esc_html( null !== $post ? get_the_title( $post ) : __( "What's on?", 'cokama-timetables' ) ) . '</h1> ';
 		echo '<a class="page-title-action" href="' . esc_url( $this->url() ) . '">' . esc_html__( 'All timetables', 'cokama-timetables' ) . '</a>';
 		$this->notice();
+		$this->admin_notices_hook();
 
 		// 1. Name, venue and display settings.
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="cokama-tt-form cokama-tt-details">';
@@ -395,6 +409,17 @@ final class Admin {
 		if ( '' !== $repeat ) {
 			$html .= '<span class="cokama-tt-activity__repeat">' . esc_html( $repeat ) . '</span>';
 		}
+		/**
+		 * Extra meta line inside one activity row on the timetable edit screen.
+		 *
+		 * @param string              $extra        Extra HTML, empty by default.
+		 * @param array<string,mixed> $activity     Activity.
+		 * @param int                 $timetable_id Timetable id.
+		 */
+		$extra = apply_filters( 'cokama_tt_activity_row_extra', '', $activity, $timetable_id );
+		if ( is_string( $extra ) && '' !== $extra ) {
+			$html .= $extra;
+		}
 		$html .= '</div>';
 		$html .= '<div class="cokama-tt-activity__actions">';
 		$html .= '<a class="button button-small" href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'cokama-timetables' ) . '</a> ';
@@ -465,6 +490,14 @@ final class Admin {
 		echo '<input type="text" id="cokama-tt-category" name="category" value="' . esc_attr( (string) $values['category'] ) . '" /></p>';
 		echo '<p><label for="cokama-tt-description">' . esc_html__( 'Description (behind More info)', 'cokama-timetables' ) . '</label><br />';
 		echo '<textarea id="cokama-tt-description" name="description" rows="3" class="large-text" data-preview-description>' . esc_textarea( (string) $values['description'] ) . '</textarea></p>';
+
+		/**
+		 * Add fields to the activity form, such as a Pro room picker.
+		 *
+		 * @param int                      $timetable_id Timetable id.
+		 * @param array<string,mixed>|null $activity     Activity being edited, or null for a new one.
+		 */
+		do_action( 'cokama_tt_activity_form_fields', $timetable_id, $activity );
 
 		echo '<p class="cokama-tt-form-actions">';
 		echo '<button type="submit" class="button button-primary">' . esc_html( $id > 0 ? __( 'Save activity', 'cokama-timetables' ) : __( 'Add activity', 'cokama-timetables' ) ) . '</button>';
@@ -564,6 +597,7 @@ final class Admin {
 		echo '<h1>' . esc_html__( 'Timetable settings', 'cokama-timetables' ) . '</h1>';
 		echo '<a class="page-title-action" href="' . esc_url( $this->url() ) . '">' . esc_html__( 'All timetables', 'cokama-timetables' ) . '</a>';
 		$this->notice();
+		$this->admin_notices_hook();
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="cokama-tt-form">';
 		wp_nonce_field( 'cokama_tt_settings' );
@@ -626,6 +660,8 @@ final class Admin {
 
 		if ( $id > 0 ) {
 			$this->timetables->update( $id, $name, $venue, $settings );
+			/** This action fires after a timetable is created or updated. */
+			do_action( 'cokama_tt_timetable_saved', $id );
 			$this->redirect( $this->url( 'edit', $id ), 'saved' );
 		}
 
@@ -634,7 +670,9 @@ final class Admin {
 			$this->redirect( $this->url( 'new' ), 'save_failed' );
 		}
 
-		$this->redirect( $this->url( 'edit', $new ), 'saved' );
+		/** This action fires after a timetable is created or updated. */
+		do_action( 'cokama_tt_timetable_saved', (int) $new );
+		$this->redirect( $this->url( 'edit', (int) $new ), 'saved' );
 	}
 
 	/**
@@ -716,6 +754,15 @@ final class Admin {
 			$this->redirect( $back, 'save_failed' );
 		}
 
+		/**
+		 * Fires after an activity is saved.
+		 *
+		 * @param int $saved        Activity id.
+		 * @param int $timetable_id Timetable id.
+		 * @param int $activity_id  Existing activity id, or 0 for a new activity.
+		 */
+		do_action( 'cokama_tt_activity_saved', (int) $saved, $timetable_id, $activity_id );
+
 		$warning = '';
 		if ( '' !== $phone && ! preg_match( '/^[0-9 )(+.-]{6,}$/', $phone ) ) {
 			$warning = 'phone_warning';
@@ -740,6 +787,13 @@ final class Admin {
 		$activity = Activities::get( $activity_id );
 		if ( null !== $activity && (int) $activity['timetable_id'] === $timetable_id ) {
 			Activities::delete( $activity_id );
+			/**
+			 * Fires after an activity is deleted.
+			 *
+			 * @param int $activity_id  Activity id.
+			 * @param int $timetable_id Timetable id.
+			 */
+			do_action( 'cokama_tt_activity_deleted', $activity_id, $timetable_id );
 		}
 
 		$this->redirect( $this->url( 'edit', $timetable_id ), 'deleted' );
@@ -758,7 +812,15 @@ final class Admin {
 
 		$activity = Activities::get( $activity_id );
 		if ( null !== $activity && (int) $activity['timetable_id'] === $timetable_id ) {
-			Activities::duplicate( $activity_id );
+			$new_id = Activities::duplicate( $activity_id );
+			/**
+			 * Fires after an activity is duplicated.
+			 *
+			 * @param int|false $new_id      New activity id, or false.
+			 * @param int       $activity_id Source activity id.
+			 * @param int       $timetable_id Timetable id.
+			 */
+			do_action( 'cokama_tt_activity_duplicated', $new_id, $activity_id, $timetable_id );
 		}
 
 		$this->redirect( $this->url( 'edit', $timetable_id ), 'duplicated' );
@@ -776,6 +838,12 @@ final class Admin {
 
 		if ( $id > 0 ) {
 			$this->timetables->delete( $id );
+			/**
+			 * Fires after a timetable and its activities are deleted.
+			 *
+			 * @param int $id Timetable id.
+			 */
+			do_action( 'cokama_tt_timetable_deleted', $id );
 		}
 
 		$this->redirect( $this->url(), 'deleted' );
@@ -796,7 +864,7 @@ final class Admin {
 
 		Config::update(
 			array(
-				'default_view'        => 'cards' === $view ? 'cards' : 'list',
+				'default_view'        => array_key_exists( $view, Config::views() ) ? $view : 'list',
 				'default_theme'       => Config::theme_id( $theme ),
 				'week_starts'         => 7 === $week ? 7 : 1,
 				'remove_on_uninstall' => ! empty( $_POST['remove_on_uninstall'] ),
@@ -954,6 +1022,16 @@ final class Admin {
 		$role = 'error' === $messages[ $code ][0] ? 'alert' : 'status';
 
 		echo '<div class="notice notice-' . esc_attr( $messages[ $code ][0] ) . ' is-dismissible" role="' . esc_attr( $role ) . '"><p>' . esc_html( $messages[ $code ][1] ) . '</p></div>';
+	}
+
+	/**
+	 * Let add-ons print notices on the plugin's own screens.
+	 *
+	 * @return void
+	 */
+	private function admin_notices_hook() {
+		/** This action fires inside the Timetables admin screens after the built-in notice. */
+		do_action( 'cokama_tt_admin_notices' );
 	}
 
 	/**

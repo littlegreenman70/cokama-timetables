@@ -99,6 +99,14 @@ final class Block {
 						'type'    => 'string',
 						'default' => '',
 					),
+					'room'      => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'screen'    => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 					'filters'   => array(
 						'type'    => 'boolean',
 						'default' => true,
@@ -135,6 +143,8 @@ final class Block {
 				'view'    => isset( $attributes['view'] ) ? (string) $attributes['view'] : '',
 				'day'     => isset( $attributes['day'] ) ? (string) $attributes['day'] : '',
 				'level'   => isset( $attributes['level'] ) ? (string) $attributes['level'] : '',
+				'room'    => isset( $attributes['room'] ) ? (string) $attributes['room'] : '',
+				'screen'  => isset( $attributes['screen'] ) ? (string) $attributes['screen'] : '',
 				'filters' => isset( $attributes['filters'] ) ? ( $attributes['filters'] ? '1' : '0' ) : '',
 				'today'   => isset( $attributes['today'] ) ? ( $attributes['today'] ? '1' : '0' ) : '',
 				'theme'   => isset( $attributes['theme'] ) ? (string) $attributes['theme'] : '',

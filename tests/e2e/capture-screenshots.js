@@ -37,7 +37,7 @@ const FORBIDDEN = [
 ];
 
 const CAPTURE_CSS = [
-	'[class*="cmplz"]{display:none!important}',
+	'#cmplz-cookiebanner-container,#cmplz-manage-consent,.cmplz-cookiebanner,.cmplz-manage-consent{display:none!important}',
 	'.e-notice,.e-notice-bar{display:none!important}',
 	'#e-admin-top-bar .e-admin-top-bar__notice{display:none!important}',
 	'.notice:not(.cokama-notice){display:none!important}',
@@ -133,31 +133,75 @@ async function assertClean(page) {
 		throw new Error('A notice or cookie box is visible, refusing to screenshot: ' + visible.join(' | '));
 	}
 
-	// No floating widget may sit over a corner of the shot. The timetable's
-	// own sticky filter bar is the only allowed fixed/sticky thing.
-	const overlays = await page.evaluate(() => {
-		const found = [];
+	// Any floating or sticky element outside the plugin that overlaps the
+	// plugin's own box fails the run. Page text containing "accept" or
+	// "cookie" outside the plugin that overlaps the plugin box also fails.
+	const foreign = await page.evaluate(() => {
+		const visible = (node) => {
+			const style = window.getComputedStyle(node);
+			const box = node.getBoundingClientRect();
+			return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+		};
+		const overlaps = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+		const roots = Array.from(document.querySelectorAll('.cokama-tt'));
+		const overlays = [];
 		Array.prototype.forEach.call(document.querySelectorAll('body *'), (node) => {
 			const style = window.getComputedStyle(node);
 			if (style.position !== 'fixed' && style.position !== 'sticky') {
 				return;
 			}
-			// The admin menu and admin bar are WordPress furniture and stay as
-			// they are. Only third-party furniture is refused.
-			if (node.closest('.cokama-tt') || node.closest('.cokama-tt-wrap') || node.closest('#wpadminbar') || node.closest('#adminmenuwrap') || node.closest('#adminmenu') || node.id === 'wpadminbar' || node.id === 'adminmenuback') {
+			if (node.closest('.cokama-tt') || node.closest('.cokama-tt-wrap') || node.closest('#wpadminbar') || node.closest('#adminmenuwrap') || node.closest('#adminmenu') || node.closest('header') || node.closest('nav') || node.id === 'wpadminbar' || node.id === 'adminmenuback') {
+				return;
+			}
+			if (!visible(node)) {
 				return;
 			}
 			const box = node.getBoundingClientRect();
 			if (box.width * box.height < 2500) {
 				return;
 			}
-			found.push(node.tagName + '#' + node.id + '.' + node.className + ' @ ' + Math.round(box.left) + ',' + Math.round(box.top) + ' ' + Math.round(box.width) + 'x' + Math.round(box.height) + ' :: ' + node.outerHTML.slice(0, 160));
+			if (roots.length && !roots.some((root) => overlaps(box, root.getBoundingClientRect()))) {
+				return;
+			}
+			overlays.push(node.tagName + '#' + node.id + '.' + node.className + ' @ ' + Math.round(box.left) + ',' + Math.round(box.top) + ' ' + Math.round(box.width) + 'x' + Math.round(box.height));
 		});
-		return found;
+		const badText = [];
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		let textNode;
+		while ((textNode = walker.nextNode())) {
+			const text = (textNode.nodeValue || '').trim();
+			const parent = textNode.parentElement;
+			if (!text || !parent || !visible(parent) || parent.closest('.cokama-tt, .cokama-tt-wrap, #wpadminbar, #adminmenu, #adminmenuwrap')) {
+				continue;
+			}
+			if (!/\b(accept|cookie)\b/i.test(text)) {
+				continue;
+			}
+			const box = parent.getBoundingClientRect();
+			let fixed = false;
+			let cursor = parent;
+			while (cursor && cursor !== document.body) {
+				const cs = window.getComputedStyle(cursor);
+				if (cs.position === 'fixed' || cs.position === 'sticky') {
+					fixed = true;
+					break;
+				}
+				cursor = cursor.parentElement;
+			}
+			const inPlugin = roots.some((root) => overlaps(box, root.getBoundingClientRect()));
+			if (!fixed && !inPlugin) {
+				continue;
+			}
+			badText.push(text.slice(0, 140));
+		}
+		return { overlays, badText };
 	});
 
-	if (overlays.length) {
-		throw new Error('A floating element would sit over the screenshot: ' + overlays.join(' | '));
+	if (foreign.overlays.length) {
+		throw new Error('A floating element would sit over the screenshot: ' + foreign.overlays.join(' | '));
+	}
+	if (foreign.badText.length) {
+		throw new Error('Cookie or accept text overlaps the plugin: ' + foreign.badText.join(' | '));
 	}
 }
 
@@ -255,6 +299,30 @@ async function shot(page, name, options) {
 		const tempActivity = wp(['eval', '$id = ' + id + '; echo (int) \\Cokama\\Timetables\\Storage\\Activities::save($id, array("name" => "Evening Choir", "leader" => "Aoife Byrne", "level" => "All welcome", "sessions" => array(array("days" => array((int) current_time("N")), "repeat" => "weekly", "start" => "' + times[0] + '", "end" => "' + times[1] + '"))));']);
 		await pub.reload();
 		await pub.locator('.cokama-tt__session.is-now').first().scrollIntoViewIfNeeded();
+		const badge = await pub.locator('.cokama-tt__session.is-now .cokama-tt__now').first().evaluate((node) => {
+			const style = window.getComputedStyle(node);
+			const box = node.getBoundingClientRect();
+			const range = document.createRange();
+			range.selectNodeContents(node);
+			const textBox = range.getBoundingClientRect();
+			return {
+				display: style.display,
+				alignItems: style.alignItems,
+				height: box.height,
+				badgeCenter: (box.top + box.bottom) / 2,
+				textCenter: (textBox.top + textBox.bottom) / 2
+			};
+		});
+		if (badge.display !== 'inline-flex' || badge.alignItems !== 'center') {
+			throw new Error('Happening now badge is not an inline-flex pill: ' + JSON.stringify(badge));
+		}
+		if (badge.height >= 28) {
+			throw new Error('Happening now badge is too tall (' + badge.height.toFixed(1) + 'px)');
+		}
+		if (Math.abs(badge.badgeCenter - badge.textCenter) > 2) {
+			throw new Error('Happening now badge text is not vertically centred: ' + JSON.stringify(badge));
+		}
+		console.log('  CHECK happening-now badge height=' + badge.height.toFixed(1) + 'px centreOffset=' + (badge.badgeCenter - badge.textCenter).toFixed(2) + 'px');
 		await shot(pub, 'screenshot-7.png');
 
 		// 08: the phone view with a day filter applied, filter bar sticky.

@@ -133,9 +133,13 @@
 				var end = minutes(session.getAttribute('data-end'));
 				var live = start >= 0 && end > start && now >= start && now < end;
 				var badge = session.querySelector('.cokama-tt__now');
+				var row = session.querySelector('.cokama-tt__now-row');
 				session.classList.toggle('is-now', live);
 				if (badge) {
 					badge.hidden = !live;
+				}
+				if (row) {
+					row.hidden = !live;
 				}
 			});
 		}

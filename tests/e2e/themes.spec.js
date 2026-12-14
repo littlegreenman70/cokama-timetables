@@ -5,6 +5,82 @@ const path = require('path');
 
 const SITE = '/opt/homebrew/var/www/www.cokama.new';
 const THEMES = ['clean', 'minimal', 'striped', 'bold', 'dark', 'soft'];
+const CAPTURE_CSS = [
+	'#cmplz-cookiebanner-container,#cmplz-manage-consent,.cmplz-cookiebanner,.cmplz-manage-consent{display:none!important}',
+	'.jupiterx-corner-buttons{display:none!important}'
+].join('\n');
+
+async function assertNoForeignOverlay(page) {
+	const problems = await page.evaluate(() => {
+		const visible = (node) => {
+			const style = window.getComputedStyle(node);
+			const box = node.getBoundingClientRect();
+			return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) !== 0 && box.width > 0 && box.height > 0;
+		};
+		const overlaps = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+		const roots = Array.from(document.querySelectorAll('.cokama-tt'));
+		const overlays = [];
+		Array.prototype.forEach.call(document.querySelectorAll('body *'), (node) => {
+			const style = window.getComputedStyle(node);
+			if (style.position !== 'fixed' && style.position !== 'sticky') {
+				return;
+			}
+			if (node.closest('#wpadminbar, #adminmenuwrap, #adminmenuback, #adminmenu, #wpfooter, header, nav, .site-header, .cokama-tt, .cokama-tt-wrap')) {
+				return;
+			}
+			if (!visible(node)) {
+				return;
+			}
+			const box = node.getBoundingClientRect();
+			if (box.width * box.height < 2500) {
+				return;
+			}
+			if (roots.length && !roots.some((root) => overlaps(box, root.getBoundingClientRect()))) {
+				return;
+			}
+			overlays.push(node.tagName + '#' + node.id + '.' + node.className);
+		});
+		const badText = [];
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		let node;
+		while ((node = walker.nextNode())) {
+			const text = (node.nodeValue || '').trim();
+			const parent = node.parentElement;
+			if (!text || !parent || !visible(parent) || parent.closest('.cokama-tt, .cokama-tt-wrap')) {
+				continue;
+			}
+			if (parent.closest('#wpadminbar, #adminmenu, #adminmenuwrap')) {
+				continue;
+			}
+			if (!/\b(accept|cookie)\b/i.test(text)) {
+				continue;
+			}
+			const box = parent.getBoundingClientRect();
+			let fixed = false;
+			let cursor = parent;
+			while (cursor && cursor !== document.body) {
+				const style = window.getComputedStyle(cursor);
+				if (style.position === 'fixed' || style.position === 'sticky') {
+					fixed = true;
+					break;
+				}
+				cursor = cursor.parentElement;
+			}
+			const inPluginArea = roots.some((root) => overlaps(box, root.getBoundingClientRect()));
+			if (!fixed && !inPluginArea) {
+				continue;
+			}
+			badText.push(text.slice(0, 140));
+		}
+		return { overlays, badText };
+	});
+	if (problems.overlays.length) {
+		throw new Error('A fixed or sticky element overlaps the plugin: ' + problems.overlays.join(' | '));
+	}
+	if (problems.badText.length) {
+		throw new Error('Cookie or accept text overlaps the plugin: ' + problems.badText.join(' | '));
+	}
+}
 
 function wp(args) {
 	return execFileSync('wp', ['--path=' + SITE, '--allow-root'].concat(args), { encoding: 'utf8' }).trim();
@@ -137,6 +213,9 @@ test('every theme passes AA for timetable text, buttons and badges; Bold heading
 		expect(visibleText).not.toMatch(/E2E|\d{10}/);
 		const themeDir = path.join(__dirname, '..', '..', 'docs', 'screenshots');
 		fs.mkdirSync(themeDir, { recursive: true });
+		await page.addStyleTag({ content: CAPTURE_CSS });
+		await page.waitForTimeout(150);
+		await assertNoForeignOverlay(page);
 		await page.evaluate(() => window.scrollTo(0, 0));
 		const box = await page.locator('.cokama-tt').boundingBox();
 		await page.screenshot({ path: path.join(themeDir, 'theme-' + theme + '.png'), fullPage: true, clip: { x: box.x, y: box.y + (await page.evaluate(() => window.scrollY)), width: box.width, height: Math.min(1000, box.height) } });

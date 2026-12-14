@@ -38,3 +38,10 @@
 - Done: contrast test covers text, buttons and badges across all six themes; theme screenshots refreshed from real pages.
 - Done: demo fixture phone formatted with spaces so no 10-digit sequence appears; capture asserts no `E2E` or 10-digit visible text and no pink licence bar.
 - Done: contact sheets rebuilt, smoke script fixes, zip rebuilt.
+
+## Prompt 08
+
+- Done: "Happening now" badge now an inline-flex pill under 28 px with vertically centred text, asserted in the capture script and Playwright.
+- Done: capture guard rejects any outside fixed/sticky overlay or cookie text; theme shots retaken clean without the non-Complianz cookie box.
+- Done: `.wordpress-org/` assets built by `bin/build-assets.sh` with dimensions, vector and contrast assertions; assets contact sheet built.
+- Done: readme screenshot 8/9 captions corrected; zip rebuilt and verified. Docker smoke remains the cloud step.

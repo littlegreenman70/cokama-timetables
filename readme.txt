@@ -26,7 +26,7 @@ What you get:
 * Show it with `[cokama_timetable id="5"]`, the Cokama Timetable block, or the Elementor widget. All three use the same renderer and the same markup.
 * Valid, accessible markup: day headings, real lists, `time` elements and `aria-pressed` on the filter chips.
 
-Free and Pro: this plugin is complete on its own. A Pro add-on adds several rooms in one schedule, a week grid, clash warnings and calendar export. See https://cokama.com/tools/cokama-timetables/
+This plugin is complete on its own. Pro adds several rooms in one schedule, a week grid, clash warnings and calendar export. See https://cokama.com/tools/cokama-timetables/
 
 == Installation ==
 
@@ -59,7 +59,7 @@ Yes. The "Cokama Timetable" widget is under the General category. Pick the timet
 
 = Can a timetable show several rooms? =
 
-One timetable is one room or venue. Make a timetable per room. Pro adds several rooms in one schedule.
+One timetable is one room or venue. Make a timetable per room.
 
 = Will it change my theme's fonts? =
 
@@ -78,7 +78,8 @@ No. It makes no remote requests and collects no data.
 5. Phone cards, with large tap targets for phone and email.
 6. The filter chips in use, narrowing the list to one day.
 7. The "Happening now" highlight on a session that is running.
-8. The same timetable in the Elementor widget.
+8. The same timetable on a phone with a day filter applied.
+9. The same timetable in the Elementor widget.
 
 == Changelog ==
 

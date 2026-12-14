@@ -174,6 +174,37 @@ test.describe.serial('Cokama Timetables', () => {
 		await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(before);
 	});
 
+	test('shows the Happening now badge as a compact, vertically centred pill', async ({ page }) => {
+		const times = wp(['eval', 'echo wp_date("H:i", time() - 1800) . "|" . wp_date("H:i", time() + 1800);']).split('|');
+		const activityId = wp(['eval', 'echo (int) \\Cokama\\Timetables\\Storage\\Activities::save(' + timetableId + ', array("name" => "Evening Choir", "leader" => "Aoife Byrne", "level" => "All welcome", "sessions" => array(array("days" => array((int) current_time("N")), "repeat" => "weekly", "start" => "' + times[0] + '", "end" => "' + times[1] + '"))));']);
+		try {
+			const url = pageUrl('timetable-e2e', '[cokama_timetable id="' + timetableId + '"]');
+			await page.goto(url);
+			const badge = page.locator('.cokama-tt__session.is-now .cokama-tt__now').first();
+			await expect(badge).toBeVisible();
+			const metrics = await badge.evaluate((node) => {
+				const style = window.getComputedStyle(node);
+				const box = node.getBoundingClientRect();
+				const range = document.createRange();
+				range.selectNodeContents(node);
+				const textBox = range.getBoundingClientRect();
+				return {
+					display: style.display,
+					alignItems: style.alignItems,
+					height: box.height,
+					badgeCenter: (box.top + box.bottom) / 2,
+					textCenter: (textBox.top + textBox.bottom) / 2
+				};
+			});
+			expect(metrics.display).toBe('inline-flex');
+			expect(metrics.alignItems).toBe('center');
+			expect(metrics.height).toBeLessThan(28);
+			expect(Math.abs(metrics.badgeCenter - metrics.textCenter)).toBeLessThanOrEqual(2);
+		} finally {
+			wp(['eval', '\\Cokama\\Timetables\\Storage\\Activities::delete(' + activityId + ');']);
+		}
+	});
+
 	test('shows phone cards with tap-to-call', async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto(cardsUrl);

@@ -202,22 +202,29 @@
 	box-shadow: inset 0 0 0 2px var(--cokama-tt-accent);
 }
 
+.cokama-tt__now-row {
+	grid-column: 1 / -1;
+}
+
+.cokama-tt__now-row[hidden],
+.cokama-tt__now[hidden] {
+	display: none;
+}
+
 .cokama-tt__now {
+	align-items: center;
 	background: var(--cokama-tt-accent);
 	border-radius: 999px;
 	color: var(--cokama-tt-accent-text);
-	display: inline-block;
+	display: inline-flex;
 	font-size: 0.72rem;
 	font-weight: 700;
+	justify-content: center;
 	letter-spacing: 0.04em;
-	line-height: 1.5;
-	padding: 0.1rem 0.55rem;
+	line-height: 1.4;
+	padding: 2px 8px;
 	text-transform: uppercase;
 	width: max-content;
-}
-
-.cokama-tt__now[hidden] {
-	display: none;
 }
 
 /* Time column: bold start, lighter end, small duration. */
@@ -451,7 +458,7 @@
 	padding: 0.6rem 0.9rem;
 }
 
-.cokama-tt--cards .cokama-tt__now {
+.cokama-tt--cards .cokama-tt__now-row {
 	position: absolute;
 	right: 0.75rem;
 	top: 0.75rem;

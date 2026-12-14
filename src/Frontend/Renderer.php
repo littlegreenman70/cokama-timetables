@@ -354,7 +354,7 @@ final class Renderer {
 		$duration = Schedule::duration( $item['start'], $item['end'] );
 
 		$html  = '<li class="cokama-tt__session" data-level="' . esc_attr( sanitize_title( $level ) ) . '" data-start="' . esc_attr( $item['start'] ) . '" data-end="' . esc_attr( $item['end'] ) . '" data-is-today="' . ( $is_today ? '1' : '0' ) . '">';
-		$html .= '<span class="cokama-tt__now" hidden>' . esc_html__( 'Happening now', 'cokama-timetables' ) . '</span>';
+		$html .= '<div class="cokama-tt__now-row" hidden><span class="cokama-tt__now" hidden>' . esc_html__( 'Happening now', 'cokama-timetables' ) . '</span></div>';
 		$html .= '<p class="cokama-tt__time">';
 		$html .= '<span class="cokama-tt__span"><time class="cokama-tt__start" datetime="' . esc_attr( (string) $date . 'T' . $item['start'] ) . '">' . esc_html( Schedule::time_label( $item['start'] ) ) . '</time>';
 		$html .= '<span class="cokama-tt__to" aria-hidden="true">&ndash;</span>';

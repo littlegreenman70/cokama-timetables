@@ -45,9 +45,12 @@ docker run -d --name "${DB}" --network "${NET}" \
 	-e MYSQL_DATABASE=wordpress \
 	mysql:8.0 >/dev/null
 
-for _ in $(seq 1 60); do
-	if docker exec "${DB}" mysqladmin ping --silent >/dev/null 2>&1; then
-		break
+MYSQL_WAIT=0
+until docker exec "${DB}" mysql -uroot -proot -h127.0.0.1 -e 'SELECT 1' >/dev/null 2>&1; do
+	MYSQL_WAIT=$((MYSQL_WAIT + 2))
+	if [ "${MYSQL_WAIT}" -ge 120 ]; then
+		echo "FAIL: MySQL did not accept queries within 120 seconds" >&2
+		exit 1
 	fi
 	sleep 2
 done
@@ -113,10 +116,7 @@ if [ -n "${COKAMA_TT_SMOKE_EXTRA:-}" ]; then
 	else
 		docker exec -i "${WEB}" tar -xzf - -C "${WP_PATH}/wp-content/plugins" < "${COKAMA_TT_SMOKE_EXTRA}"
 	fi
-	wp_cli plugin install elementor --activate --allow-root >/dev/null
-	if [ "${EXTRA_NAME:-}" != "" ]; then
-		wp_cli plugin activate "${EXTRA_NAME}" --allow-root
-	fi
+	wp_cli plugin activate --all --allow-root
 elif [ -d "${ROOT}/../cokama-spreadsheet-tables" ]; then
 	SIBLING="$(cd "${ROOT}/../cokama-spreadsheet-tables" && pwd)"
 	docker exec "${WEB}" mkdir -p "${WP_PATH}/wp-content/plugins/cokama-spreadsheet-tables"
@@ -148,8 +148,8 @@ fi
 
 RENDER="$(wp_cli eval --allow-root 'echo do_shortcode("[cokama_timetable id=\"'"${ID}"'\"]");')"
 
-echo "${RENDER}" | grep -q 'class="cokama-tt' || { echo "FAIL: timetable did not render" >&2; exit 1; }
-echo "${RENDER}" | grep -q 'cokama-tt__date' || { echo "FAIL: timetable has no day heading" >&2; exit 1; }
+grep -q 'class="cokama-tt' <<<"${RENDER}" || { echo "FAIL: timetable did not render" >&2; exit 1; }
+grep -q 'cokama-tt__date' <<<"${RENDER}" || { echo "FAIL: timetable has no day heading" >&2; exit 1; }
 
 echo "== PHP ${VERSION}: checking debug.log =="
 if docker exec "${WEB}" sh -c "test -f ${WP_PATH}/wp-content/debug.log && grep -qi cokama ${WP_PATH}/wp-content/debug.log"; then
@@ -169,7 +169,7 @@ UNINSTALL_LOG="$(wp_cli plugin uninstall "${PLUGIN}" --deactivate --allow-root 2
 	echo "FAIL: uninstall exited non-zero (possible fatal)" >&2
 	exit 1
 }
-if echo "${UNINSTALL_LOG}" | grep -qi 'fatal error'; then
+if grep -qi 'fatal error' <<<"${UNINSTALL_LOG}"; then
 	echo "${UNINSTALL_LOG}" >&2
 	echo "FAIL: uninstall printed a fatal error" >&2
 	exit 1

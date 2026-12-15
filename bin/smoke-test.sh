@@ -5,12 +5,14 @@
 # Docker smoke test for Cokama Timetables.
 #
 # Usage: bin/smoke-test.sh <php-version>   e.g. bin/smoke-test.sh 7.4
+#        bin/smoke-test.sh --local         run against www.cokama.new with WP-CLI
 #
 # Starts WordPress + MySQL, activates this plugin alongside Elementor and
 # Cokama Spreadsheet Tables (to prove the shared Cokama Tools menu and two
 # Cokama plugins cooperate), imports the Newtownpark demo, renders a
 # timetable, checks the debug log, then uninstalls with data removal enabled
-# and fails if the uninstall produces any fatal error.
+# and fails if the uninstall produces any fatal error. Local mode imports a
+# throwaway demo timetable into www.cokama.new, renders it, then removes it.
 #
 # Options:
 #   COKAMA_TT_SMOKE_EXTRA  tar.gz of extra plugins, or one plugin folder, used
@@ -23,21 +25,53 @@
 
 set -euo pipefail
 
-VERSION="${1:?Usage: bin/smoke-test.sh <php-version>}"
+LOCAL=0
+if [ "${1:-}" = "--local" ]; then
+	LOCAL=1
+	VERSION="local"
+	SITE="${COKAMA_SMOKE_SITE:-/opt/homebrew/var/www/www.cokama.new}"
+else
+	VERSION="${1:?Usage: bin/smoke-test.sh <--local|php-version>}"
+fi
 ROOT="${COKAMA_TT_SMOKE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 KEY="${VERSION//./}"
 DB="cokama-tt-smoke-db-${KEY}"
 WEB="cokama-tt-smoke-web-${KEY}"
 NET="cokama-tt-smoke-net-${KEY}"
 PORT="${COKAMA_TT_SMOKE_PORT:-8898}"
-WP_PATH="/var/www/html"
 PLUGIN="cokama-timetables"
+DEBUG_OFFSET=0
+if [ "${LOCAL}" = "1" ]; then
+	WP_PATH="${SITE}"
+	if [ -f "${WP_PATH}/wp-content/debug.log" ]; then
+		DEBUG_OFFSET="$(wc -c < "${WP_PATH}/wp-content/debug.log" | tr -d ' ')"
+	fi
+else
+	WP_PATH="/var/www/html"
+fi
 
 cleanup() {
+	if [ "${LOCAL}" = "1" ]; then
+		wp_cli eval --allow-root '
+			$id = (int) get_option( "cokama_tt_smoke_id", 0 );
+			if ( $id > 0 ) {
+				( new Cokama\Timetables\Storage\Timetables() )->delete( $id );
+			}
+			delete_option( "cokama_tt_smoke_id" );
+		' >/dev/null 2>&1 || true
+		return
+	fi
 	docker rm -f "${WEB}" >/dev/null 2>&1 || true
 	docker rm -f "${DB}" >/dev/null 2>&1 || true
 	docker network rm "${NET}" >/dev/null 2>&1 || true
 }
+if [ "${LOCAL}" = "1" ]; then
+	wp_cli() {
+		php -d memory_limit=512M /opt/homebrew/bin/wp --path="${SITE}" "$@"
+	}
+	trap cleanup EXIT
+	echo "== local: using ${SITE} =="
+else
 trap cleanup EXIT
 
 echo "== PHP ${VERSION}: starting MySQL and WordPress =="
@@ -132,11 +166,17 @@ else
 	wp_cli plugin install elementor cokama-spreadsheet-tables --activate --allow-root >/dev/null
 fi
 wp_cli plugin activate "${PLUGIN}" --allow-root
+fi
 
 echo "== PHP ${VERSION}: importing the Newtownpark demo and rendering it =="
-wp_cli cokama-tt demo --allow-root >/dev/null
-
-ID="$(wp_cli eval --allow-root '$posts = get_posts(array("post_type" => "cokama_timetable", "posts_per_page" => 1, "fields" => "ids")); echo (int) ( $posts ? $posts[0] : 0 );')"
+if [ "${LOCAL}" = "1" ]; then
+	TITLE="Smoke timetable $(date +%s)"
+	wp_cli cokama-tt demo --title="${TITLE}" --allow-root >/dev/null
+	ID="$(wp_cli eval --allow-root '$post = ( new Cokama\Timetables\Storage\Timetables() )->find_by_title("'"${TITLE}"'"); $id = $post ? (int) $post->ID : 0; update_option("cokama_tt_smoke_id", $id); echo $id;')"
+else
+	wp_cli cokama-tt demo --allow-root >/dev/null
+	ID="$(wp_cli eval --allow-root '$posts = get_posts(array("post_type" => "cokama_timetable", "posts_per_page" => 1, "fields" => "ids")); echo (int) ( $posts ? $posts[0] : 0 );')"
+fi
 if [ "${ID}" = "0" ]; then
 	echo "FAIL: the demo timetable was not created" >&2
 	exit 1
@@ -154,12 +194,24 @@ grep -q 'class="cokama-tt' <<<"${RENDER}" || { echo "FAIL: timetable did not ren
 grep -q 'cokama-tt__date' <<<"${RENDER}" || { echo "FAIL: timetable has no day heading" >&2; exit 1; }
 
 echo "== PHP ${VERSION}: checking debug.log =="
-if docker exec "${WEB}" sh -c "test -f ${WP_PATH}/wp-content/debug.log && grep -qi cokama ${WP_PATH}/wp-content/debug.log"; then
+if [ "${LOCAL}" = "1" ]; then
+	if [ -f "${WP_PATH}/wp-content/debug.log" ]; then
+		NEW_LOG="$(tail -c +$((DEBUG_OFFSET + 1)) "${WP_PATH}/wp-content/debug.log" | grep -i cokama || true)"
+		if [ -n "${NEW_LOG}" ]; then
+			echo "FAIL: debug.log has lines from Cokama plugins" >&2
+			echo "${NEW_LOG}" | tail -40 >&2
+			exit 1
+		fi
+	fi
+elif docker exec "${WEB}" sh -c "test -f ${WP_PATH}/wp-content/debug.log && grep -qi cokama ${WP_PATH}/wp-content/debug.log"; then
 	echo "FAIL: debug.log has lines from Cokama plugins" >&2
 	docker exec "${WEB}" grep -i cokama "${WP_PATH}/wp-content/debug.log" | tail -40 >&2
 	exit 1
 fi
 
+if [ "${LOCAL}" = "1" ]; then
+	echo "== local: skipping uninstall (shared site plugin stays active) =="
+else
 echo "== PHP ${VERSION}: uninstalling and checking data removal =="
 wp_cli eval --allow-root '
 	$settings = get_option("cokama_tt_settings", array());
@@ -185,6 +237,7 @@ fi
 if wp_cli option get cokama_tt_settings --allow-root >/dev/null 2>&1; then
 	echo "FAIL: settings option still exists after uninstall" >&2
 	exit 1
+fi
 fi
 
 echo "PASS: PHP ${VERSION} smoke test"

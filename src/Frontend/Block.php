@@ -68,6 +68,8 @@ final class Block {
 			true
 		);
 
+		wp_set_script_translations( 'cokama-tt-block', 'cokama-timetables', COKAMA_TT_DIR . 'languages' );
+
 		wp_localize_script(
 			'cokama-tt-block',
 			'cokamaTtBlock',

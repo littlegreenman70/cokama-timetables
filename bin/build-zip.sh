@@ -36,6 +36,7 @@ FILES=(
 	block
 	src
 	templates
+	languages
 	vendor-prefixed
 )
 

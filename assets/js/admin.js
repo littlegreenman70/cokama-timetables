@@ -4,6 +4,10 @@
 (function () {
 	'use strict';
 
+	var __ = window.wp.i18n.__;
+	var _n = window.wp.i18n._n;
+	var sprintf = window.wp.i18n.sprintf;
+
 	function each(root, selector, callback) {
 		Array.prototype.forEach.call(root.querySelectorAll(selector), callback);
 	}
@@ -27,10 +31,10 @@
 		var rest = total % 60;
 		var out = [];
 		if (hours > 0) {
-			out.push(hours + ' hr');
+			out.push(sprintf(_n('%d hr', '%d hrs', hours, 'cokama-timetables'), hours));
 		}
 		if (rest > 0) {
-			out.push(rest + ' min');
+			out.push(sprintf(_n('%d min', '%d mins', rest, 'cokama-timetables'), rest));
 		}
 		return out.join(' ');
 	}
@@ -225,7 +229,7 @@
 			body.textContent = '';
 			if (empty) {
 				empty.hidden = false;
-				empty.textContent = (window.cokamaTtAdmin && window.cokamaTtAdmin.i18n.nothing) || 'Add a name and a time to see the preview.';
+				empty.textContent = (window.cokamaTtAdmin && window.cokamaTtAdmin.i18n.nothing) || __('Add a name and a time to see the preview.', 'cokama-timetables');
 			}
 			return;
 		}
@@ -262,7 +266,7 @@
 		heading.className = 'cokama-tt__date';
 		var headingText = document.createElement('span');
 		headingText.className = 'cokama-tt__date-text';
-		headingText.textContent = days.length ? days.join(', ') : 'Today';
+		headingText.textContent = days.length ? days.join(', ') : __('Today', 'cokama-timetables');
 		heading.appendChild(headingText);
 		section.appendChild(heading);
 
@@ -340,7 +344,7 @@
 			var more = document.createElement('details');
 			more.className = 'cokama-tt__more';
 			var summary = document.createElement('summary');
-			summary.textContent = 'More info';
+			summary.textContent = __('More info', 'cokama-timetables');
 			more.appendChild(summary);
 			var text = document.createElement('div');
 			text.className = 'cokama-tt__description';
@@ -455,7 +459,7 @@
 				var value = button.getAttribute('data-copy') || '';
 				var done = function () {
 					var original = button.textContent;
-					button.textContent = (window.cokamaTtAdmin && window.cokamaTtAdmin.i18n.copied) || 'Copied';
+					button.textContent = (window.cokamaTtAdmin && window.cokamaTtAdmin.i18n.copied) || __('Copied', 'cokama-timetables');
 					window.setTimeout(function () {
 						button.textContent = original;
 					}, 1500);
@@ -484,7 +488,7 @@
 	function confirms() {
 		each(document, '.cokama-tt-confirm', function (link) {
 			link.addEventListener('click', function (event) {
-				var message = link.getAttribute('data-confirm') || 'Delete this?';
+				var message = link.getAttribute('data-confirm') || __('Delete this?', 'cokama-timetables');
 				if (!window.confirm(message)) {
 					event.preventDefault();
 				}

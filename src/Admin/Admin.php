@@ -89,7 +89,8 @@ final class Admin {
 		}
 
 		wp_enqueue_style( 'cokama-tt-admin', COKAMA_TT_URL . 'assets/css/admin.css', array(), COKAMA_TT_VERSION );
-		wp_enqueue_script( 'cokama-tt-admin', COKAMA_TT_URL . 'assets/js/admin.js', array(), COKAMA_TT_VERSION, true );
+		wp_enqueue_script( 'cokama-tt-admin', COKAMA_TT_URL . 'assets/js/admin.js', array( 'wp-i18n' ), COKAMA_TT_VERSION, true );
+		wp_set_script_translations( 'cokama-tt-admin', 'cokama-timetables', COKAMA_TT_DIR . 'languages' );
 		wp_localize_script(
 			'cokama-tt-admin',
 			'cokamaTtAdmin',

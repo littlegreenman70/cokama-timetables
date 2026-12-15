@@ -16,6 +16,7 @@ use Cokama\Timetables\Frontend\Renderer;
 use Cokama\Timetables\Storage\Activities;
 use Cokama\Timetables\Storage\Timetables;
 use Cokama\Timetables\Support\Config;
+use Cokama\Timetables\Vendor\Cokama\Import\Support\Strings;
 use Cokama\Timetables\Vendor\Cokama\Core\Core;
 
 /**
@@ -80,6 +81,8 @@ final class Plugin {
 	 * @return void
 	 */
 	private function start() {
+		Strings::set_text_domain( 'cokama-timetables' );
+
 		$this->core = Core::boot(
 			array(
 				'plugin_file' => COKAMA_TT_FILE,

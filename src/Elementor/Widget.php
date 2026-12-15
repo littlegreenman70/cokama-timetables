@@ -176,7 +176,7 @@ final class Widget extends \Elementor\Widget_Base {
 			array(
 				'label'       => __( 'Start on a day', 'cokama-timetables' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => 'today or 2026-12-17',
+				'placeholder' => __( 'today or 2026-12-17', 'cokama-timetables' ),
 				'description' => __( 'Optional. A date, "today", or a weekday number 1 to 7.', 'cokama-timetables' ),
 			)
 		);
@@ -186,7 +186,7 @@ final class Widget extends \Elementor\Widget_Base {
 			array(
 				'label'       => __( 'Start on a level', 'cokama-timetables' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => 'beginners',
+				'placeholder' => __( 'beginners', 'cokama-timetables' ),
 			)
 		);
 

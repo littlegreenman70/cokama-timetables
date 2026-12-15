@@ -376,6 +376,7 @@ async function shot(page, name, options) {
 		await shot(pub, 'screenshot-9.png');
 
 		await browser.close();
+		execFileSync('node', [path.join(__dirname, 'capture-german.js')], { stdio: 'inherit' });
 	} finally {
 		if (complianzWasActive) {
 			wp(['plugin', 'activate', 'complianz-gdpr']);

@@ -54,3 +54,8 @@
 ## Prompt 09 (continued)
 
 - Done: session items now pass the occurrence `date` to `cokama_tt_session_extra`, with a free integration test and a docs note. Rebuilt the free zip and re-ran tests.
+
+## Prompt 14
+
+- Done: translatable PHP/JS strings, `.pot` with bundled core strings, five draft locales `.po`/`.mo`/`.json`, `bin/check-i18n.sh`, `bin/build-i18n.sh`, PHPUnit `TranslationTest`, Playwright `german.spec.js`, German capture steps `screenshot-10`/`screenshot-11`.
+- Next for nightly review: run full checks and retake screenshots including German shots.

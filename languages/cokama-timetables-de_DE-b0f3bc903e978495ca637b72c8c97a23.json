@@ -1,0 +1,60 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:42+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "block\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Timetable": [
+                "Stundenplan"
+            ],
+            "Theme": [
+                "Design"
+            ],
+            "Show the Today button": [
+                "Zeigen Sie die Schaltfl\u00e4che \u201eHeute\u201c an"
+            ],
+            "Cokama Timetable": [
+                "Cokama Zeitplan"
+            ],
+            "Choose a timetable": [
+                "W\u00e4hlen Sie einen Zeitplan"
+            ],
+            "View": [
+                "Ansicht"
+            ],
+            "Use the timetable setting": [
+                "Verwenden Sie die Zeitplaneinstellung"
+            ],
+            "List, grouped by day": [
+                "Liste, gruppiert nach Tag"
+            ],
+            "Cards": [
+                "Karten"
+            ],
+            "Only this day (date or 1-7, optional)": [
+                "Nur dieser Tag (Datum oder 1\u20137, optional)"
+            ],
+            "Only this level (optional)": [
+                "Nur dieses Level (optional)"
+            ],
+            "Show filter chips": [
+                "Filterchips anzeigen"
+            ],
+            "Pick a timetable in the block settings. Add timetables under Cokama Tools > Timetables.": [
+                "W\u00e4hlen Sie in den Blockeinstellungen einen Stundenplan aus. F\u00fcgen Sie Fahrpl\u00e4ne unter Cokama Tools > Timetables hinzu."
+            ],
+            "The timetable shows here on the page.": [
+                "Den Fahrplan finden Sie hier auf der Seite."
+            ],
+            "A class or activity timetable, grouped by day.": [
+                "Ein Stunden- oder Aktivit\u00e4tsplan, gruppiert nach Tag."
+            ]
+        }
+    }
+}

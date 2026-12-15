@@ -69,6 +69,10 @@ No. The timetable inherits the theme's font. The accent colour is the only colou
 
 No. It makes no remote requests and collects no data.
 
+= Can I help with translations? =
+
+Yes. The plugin ships with German, French, Spanish, Italian and Dutch. You can suggest or improve translations on translate.wordpress.org.
+
 == Screenshots ==
 
 1. The empty state, with one button to add the first timetable.
@@ -84,6 +88,7 @@ No. It makes no remote requests and collects no data.
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * First release.
 
 == Upgrade Notice ==

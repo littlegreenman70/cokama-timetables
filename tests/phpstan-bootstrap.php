@@ -6,7 +6,7 @@
  */
 
 defined( 'ABSPATH' ) || define( 'ABSPATH', __DIR__ . '/wordpress-stub/' );
-define( 'COKAMA_TT_VERSION', '1.2.21' );
+define( 'COKAMA_TT_VERSION', '1.2.22' );
 define( 'COKAMA_TT_FILE', dirname( __DIR__ ) . '/cokama-timetables.php' );
 define( 'COKAMA_TT_DIR', dirname( __DIR__ ) . '/' );
 define( 'COKAMA_TT_URL', 'https://example.test/wp-content/plugins/cokama-timetables/' );

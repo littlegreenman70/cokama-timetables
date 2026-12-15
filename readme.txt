@@ -4,7 +4,7 @@ Tags: timetable, classes, schedule, activities, events
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.21
+Stable tag: 1.2.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,11 +87,17 @@ Yes. The plugin ships with German, French, Spanish, Italian and Dutch. You can s
 
 == Changelog ==
 
+= 1.2.22 =
+* Version 1.2.22.
+
 = 1.2.21 =
 * Translation ready, with German, French, Spanish, Italian and Dutch included.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.22 =
+Version 1.2.22.
 
 = 1.2.21 =
 First release.

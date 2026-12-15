@@ -1046,7 +1046,7 @@ final class Admin {
 		}
 
 		echo '<p class="cokama-tt-pro">';
-		echo '<a href="' . esc_url( 'https://cokama.com/tools/cokama-timetables/?utm_source=wp-plugin&utm_medium=link&utm_campaign=tt-free' ) . '" target="_blank" rel="noopener noreferrer">';
+		echo '<a href="' . esc_url( 'https://cokama.com/plugins/cokama-timetables/?utm_source=wp-plugin&utm_medium=link&utm_campaign=tt-free' ) . '" target="_blank" rel="noopener noreferrer">';
 		echo esc_html__( 'Want several rooms, a week grid and clash warnings? Cokama All Access: every Cokama Pro plugin, $10/year + VAT, 30-day money-back', 'cokama-timetables' );
 		echo '</a> ';
 		echo '<button type="button" class="button-link cokama-tt-dismiss-pro" data-nonce="' . esc_attr( wp_create_nonce( 'cokama_tt_dismiss_pro' ) ) . '">' . esc_html__( 'Dismiss', 'cokama-timetables' ) . '</button>';

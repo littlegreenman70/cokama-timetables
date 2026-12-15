@@ -69,6 +69,8 @@ find "${STAGE}/vendor-prefixed" -name '.php-cs-fixer*' -delete
 find "${STAGE}/vendor-prefixed" -name 'phpstan*' -delete
 find "${STAGE}/vendor-prefixed" -name 'psalm*' -delete
 
+bash "${ROOT}/bin/strip-dev-files.sh" "${STAGE}"
+
 php "${ROOT}/bin/check-prefixed-namespace.php" "${STAGE}/vendor-prefixed" 'Cokama\Timetables\Vendor' 'Cokama_Timetables_Vendor_' >&2
 
 rm -f "${OUT}"

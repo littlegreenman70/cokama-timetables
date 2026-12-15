@@ -26,7 +26,7 @@ What you get:
 * Show it with `[cokama_timetable id="5"]`, the Cokama Timetable block, or the Elementor widget. All three use the same renderer and the same markup.
 * Valid, accessible markup: day headings, real lists, `time` elements and `aria-pressed` on the filter chips.
 
-This plugin is complete on its own. Pro adds several rooms in one schedule, a week grid, clash warnings and calendar export. See https://cokama.com/tools/cokama-timetables/
+This plugin is complete on its own. Pro adds several rooms in one schedule, a week grid, clash warnings and calendar export. See https://cokama.com/plugins/cokama-timetables/
 
 == Installation ==
 

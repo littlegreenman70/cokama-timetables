@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama Timetables
- * Plugin URI:        https://cokama.com/tools/cokama-timetables/
+ * Plugin URI:        https://cokama.com/plugins/cokama-timetables/
  * Description:       Build class and activity timetables with days, repeat rules and times, then show them grouped by day.
  * Version:           1.2.22
  * Requires at least: 6.5

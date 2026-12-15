@@ -70,8 +70,20 @@ async function addActivity(page, activity) {
 test.describe.serial('Cokama Timetables', () => {
 	let timetableId = 0;
 	let cardsUrl = '';
+	let tomorrowDate = '';
+	let dayAfterDate = '';
+	let tomorrowIso = 1;
+	let dayAfterIso = 2;
+	let dayAfterName = '';
 
 	test('creates a timetable and three activities from the empty state', async ({ page }) => {
+		const todayIso = Number(wp(['eval', 'echo (int) current_time("N");']));
+		tomorrowIso = todayIso === 7 ? 1 : todayIso + 1;
+		dayAfterIso = tomorrowIso === 7 ? 1 : tomorrowIso + 1;
+		tomorrowDate = wp(['eval', 'echo wp_date("l j F", strtotime("+1 day"));']);
+		dayAfterDate = wp(['eval', 'echo wp_date("l j F", strtotime("+2 days"));']);
+		dayAfterName = wp(['eval', 'echo wp_date("l", strtotime("+2 days"));']);
+
 		wp(['eval', '$ids = get_posts(array("post_type" => "cokama_timetable", "numberposts" => -1, "fields" => "ids", "post_status" => "any")); $t = new \\Cokama\\Timetables\\Storage\\Timetables(); foreach ((array) $ids as $one) { $t->delete((int) $one); }']);
 
 		await page.goto('/wp-admin/admin.php?page=cokama-timetables');
@@ -88,7 +100,7 @@ test.describe.serial('Cokama Timetables', () => {
 
 		// First activity: two sessions, and the live preview must follow the form.
 		await page.locator('#cokama-tt-activity-name').fill('Yoga');
-		await page.locator('input[name="sessions[0][days][]"][value="1"]').check();
+		await page.locator('input[name="sessions[0][days][]"][value="' + tomorrowIso + '"]').check();
 		await page.locator('input[name="sessions[0][start]"]').fill('10:00');
 		await page.locator('input[name="sessions[0][end]"]').fill('11:15');
 		await page.locator('#cokama-tt-leader').fill('Mary Farrelly');
@@ -105,30 +117,30 @@ test.describe.serial('Cokama Timetables', () => {
 		await page.getByRole('button', { name: 'Add activity' }).click();
 		await expect(page.locator('.cokama-tt-activities')).toContainText('Yoga');
 
-		// Second activity: every second Tuesday, anchored on the next Tuesday.
+		// Second activity: every second day, anchored on its first occurrence.
 		await addActivity(page, {
 			name: 'Knitting Circle',
-			day: '2',
+			day: String(dayAfterIso),
 			start: '14:00',
 			end: '15:30',
 			repeat: 'fortnight',
-			anchor: nextDate('next tuesday'),
+			anchor: nextDate('+2 days'),
 			leader: 'Pauline Gallagher',
 			level: 'All welcome',
 			phone: '086 608 1574',
 		});
-		await expect(page.locator('.cokama-tt-activities')).toContainText('Every 2nd Tuesday');
+		await expect(page.locator('.cokama-tt-activities')).toContainText('Every 2nd ' + dayAfterName);
 
-		// Third activity: Sunday, so the Today button always has somewhere to go.
+		// Third activity: today, so the Today button always has somewhere to go.
 		await addActivity(page, {
-			name: 'Sunday Choir',
-			day: '7',
-			start: '16:00',
-			end: '17:00',
+			name: 'Open Studio',
+			day: String(todayIso),
+			start: '00:00',
+			end: '23:55',
 			leader: 'Aoife Byrne',
 			level: 'All welcome',
-			email: 'choir@example.com',
-			description: 'New singers are welcome. Come ten minutes early.',
+			email: 'studio@example.com',
+			description: 'New visitors are welcome. Come ten minutes early.',
 		});
 
 		await expect(page.locator('.cokama-tt-activities .cokama-tt-activity')).toHaveCount(3);
@@ -143,22 +155,22 @@ test.describe.serial('Cokama Timetables', () => {
 		await expect(days.first()).toBeVisible();
 		await expect(page.locator('.cokama-tt')).toContainText('E2E Main Hall');
 
-		// Monday comes before Tuesday, and Yoga is the only Monday session.
+		// Tomorrow comes before the day after, and Yoga is on tomorrow.
 		const dayNames = await days.locator('.cokama-tt__date').allTextContents();
-		const monday = dayNames.findIndex((text) => /Monday/.test(text));
-		const tuesday = dayNames.findIndex((text) => /Tuesday/.test(text));
-		expect(monday).toBeGreaterThan(-1);
-		expect(tuesday).toBeGreaterThan(monday);
+		const tomorrow = dayNames.findIndex((text) => text.includes(tomorrowDate));
+		const dayAfter = dayNames.findIndex((text) => text.includes(dayAfterDate));
+		expect(tomorrow).toBeGreaterThan(-1);
+		expect(dayAfter).toBeGreaterThan(tomorrow);
 
-		const mondaySection = days.nth(monday);
-		await expect(mondaySection).toContainText('Yoga');
-		await expect(mondaySection).toContainText('10:00');
-		await expect(mondaySection).toContainText('1 hr 15 min');
+		const tomorrowSection = days.nth(tomorrow);
+		await expect(tomorrowSection).toContainText('Yoga');
+		await expect(tomorrowSection).toContainText('10:00');
+		await expect(tomorrowSection).toContainText('1 hr 15 min');
 
 		// The fortnightly activity carries its plain-English rule and next date.
-		const tuesdaySection = days.nth(tuesday);
-		await expect(tuesdaySection).toContainText('Knitting Circle');
-		await expect(tuesdaySection).toContainText('Every 2nd Tuesday');
+		const dayAfterSection = days.nth(dayAfter);
+		await expect(dayAfterSection).toContainText('Knitting Circle');
+		await expect(dayAfterSection).toContainText('Every 2nd ' + dayAfterName);
 
 		// The day filter leaves only the chosen day visible.
 		await page.locator('[data-cokama-filter="day"] [data-value]:not([data-value=""])').nth(1).click();

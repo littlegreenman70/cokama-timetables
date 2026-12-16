@@ -1,0 +1,1773 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Timetables 1.2.22\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-"
+"timetables\n"
+"POT-Creation-Date: 2026-12-15T17:25:33+00:00\n"
+"PO-Revision-Date: 2026-12-15T17:10:42+00:00\n"
+"Last-Translator: Draft translation, needs a native speaker review\n"
+"Language-Team: none\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: cokama-timetables\n"
+"X-Generator: Cokama draft\n"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:45
+#, php-format
+msgid "Last updated %s"
+msgstr "Dernière mise à jour %s"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:46
+msgid "Could not refresh this table."
+msgstr "Impossible d'actualiser ce tableau."
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:47
+msgid "Showing the last good data."
+msgstr "Affichage des dernières bonnes données."
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:48
+msgid "Up"
+msgstr "Vers le haut"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:49
+msgid "Down"
+msgstr "Vers le bas"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:74
+#, php-format
+msgid "Front-end asset not found: %s"
+msgstr "Actif frontal introuvable : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Frontend/Assets.php:104
+msgid ""
+"Could not build the front-end asset URL. Pass the plugin main file to "
+"Assets::enqueue()."
+msgstr ""
+"Impossible de créer l'URL de l'élément frontal. Transmettez le fichier "
+"principal du plugin à Assets::enqueue()."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:151
+msgid "Text"
+msgstr "Texte"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:152
+msgid "Number"
+msgstr "Numéro"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:153
+msgid "Money"
+msgstr "Argent"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:154
+msgid "Percentage"
+msgstr "Pourcentage"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:155
+msgid "Date"
+msgstr "Date"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:156
+msgid "Time"
+msgstr "Heure"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:157
+msgid "Day and time"
+msgstr "Jour et heure"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:158
+msgid "Duration"
+msgstr "Durée"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:159
+#: src/Admin/Admin.php:348 src/Admin/Admin.php:485
+msgid "Phone"
+msgstr "Téléphone"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:160
+#: src/Admin/Admin.php:487 src/Frontend/Renderer.php:446
+msgid "Email"
+msgstr "Courriel"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:161
+msgid "Link"
+msgstr "Lien"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:162
+msgid "Long text"
+msgstr "Texte long"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/ColumnTypes.php:163
+msgid "Yes or no"
+msgstr "Oui ou non"
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/FieldMap.php:42
+msgid "Every mapped column needs a key."
+msgstr "Chaque colonne mappée a besoin d'une clé."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/RowFilter.php:326
+msgid "Every filter rule needs a column and an operator."
+msgstr "Chaque règle de filtre nécessite une colonne et un opérateur."
+
+#: vendor-prefixed/cokama/import-core/src/Mapping/RowFilter.php:331
+#, php-format
+msgid "Unknown filter operator: %s"
+msgstr "Opérateur de filtre inconnu : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:71
+msgid "The range is empty."
+msgstr "La plage est vide."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:75
+msgid "Ranges must look like A1:F40."
+msgstr "Les plages doivent ressembler à A1:F40."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Range.php:89
+msgid "The range end must come after its start."
+msgstr "La fin de la plage doit intervenir après son début."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:123
+msgid "A source id is required."
+msgstr "Un identifiant source est requis."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:126
+msgid "Source ids may only contain letters, numbers, hyphens and underscores."
+msgstr ""
+"Les identifiants sources ne peuvent contenir que des lettres, des chiffres, "
+"des traits d'union et des traits de soulignement."
+
+#: vendor-prefixed/cokama/import-core/src/Model/Source.php:129
+msgid "A source type is required."
+msgstr "Un type de source est requis."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:146
+#, php-format
+msgid "Unsupported table data schema: %s"
+msgstr "Schéma de données de table non pris en charge : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:485
+msgid "imported_at must be a UTC timestamp such as 2026-12-13T15:00:00Z."
+msgstr "import_at doit être un horodatage UTC tel que 2026-12-13T15:00:00Z."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:500
+msgid "columns must be a list."
+msgstr "les colonnes doivent être une liste."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:507
+msgid "Every column needs a key."
+msgstr "Chaque colonne a besoin d'une clé."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:512
+#, php-format
+msgid "Duplicate column key: %s"
+msgstr "Clé de colonne en double : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:537
+msgid "styles must be a dictionary."
+msgstr "les styles doivent être un dictionnaire."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:544
+msgid "Style ids must look like s1."
+msgstr "Les identifiants de style doivent ressembler à s1."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:547
+#, php-format
+msgid "Style %s must be an array."
+msgstr "Le style %s doit être un tableau."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:565
+msgid "rows must be a list."
+msgstr "les lignes doivent être une liste."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:571
+msgid "Every row must be a list of cells."
+msgstr "Chaque ligne doit être une liste de cellules."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:574
+msgid "A row has more cells than there are columns."
+msgstr "Une ligne contient plus de cellules qu'il n'y a de colonnes."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:602
+msgid "Cell values must be finite."
+msgstr "Les valeurs des cellules doivent être finies."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:605
+msgid "Cell values must be strings, numbers, booleans or null."
+msgstr ""
+"Les valeurs des cellules doivent être des chaînes, des nombres, des booléens "
+"ou null."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:617
+msgid "Cell style ids must look like s1."
+msgstr "Les identifiants de style de cellule doivent ressembler à s1."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:736
+#, php-format
+msgid "This table has %1$d columns; the limit is %2$d."
+msgstr "Ce tableau comporte %1$d colonnes ; la limite est %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:743
+#, php-format
+msgid "This table has %1$d cells; the limit is %2$d."
+msgstr "Ce tableau contient %1$d cellules ; la limite est %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Model/TableData.php:749
+#, php-format
+msgid ""
+"This table uses %1$d distinct styles; the limit is %2$d. Turn off \"keep "
+"styles\" to import it."
+msgstr ""
+"Ce tableau utilise %1$d styles distincts ; la limite est %2$d. Désactivez "
+"« conserver les styles » pour l'importer."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:41
+msgid "The file is empty."
+msgstr "The file is empty."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:50
+#, php-format
+msgid ""
+"The file%s is a ZIP archive but not a spreadsheet. Upload an XLSX or ODS "
+"file."
+msgstr ""
+"Le fichier%s est une archive ZIP mais pas une feuille de calcul. Téléchargez "
+"un fichier XLSX ou ODS."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:61
+#, php-format
+msgid "The file%s is not a spreadsheet, CSV or JSON file."
+msgstr ""
+"Le fichier%s n'est pas une feuille de calcul, ni un fichier CSV ou JSON."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/FileTypeDetector.php:66
+#, php-format
+msgid "The file%s is empty."
+msgstr "Le fichier%s est vide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:62
+msgid "Paste the Google Sheet link."
+msgstr "Collez le lien Google Sheet."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:69
+msgid "That does not look like a Google Sheets link."
+msgstr "That does not look like a Google Sheets link."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:75
+msgid "That is not a docs.google.com Google Sheets link."
+msgstr "Ce n'est pas un lien Google Sheets docs.google.com."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:78
+msgid ""
+"That link does not point to a Google Sheet. Copy the address from the "
+"browser bar while the sheet is open."
+msgstr ""
+"Ce lien ne pointe pas vers une feuille Google. Copiez l'adresse de la barre "
+"du navigateur lorsque la feuille est ouverte."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:224
+msgid ""
+"This Google Sheet is private. Set sharing to \"Anyone with the link can "
+"view\", or add a Google service account."
+msgstr ""
+"Cette feuille Google est privée. Définissez le partage sur « Toute personne "
+"disposant du lien peut visualiser » ou ajoutez un compte de service Google."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:227
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:214
+#, php-format
+msgid "Google Sheets answered with HTTP %s."
+msgstr "Google Sheets a répondu avec HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:230
+#, php-format
+msgid "This Google Sheet is larger than the %s MB import limit."
+msgstr ""
+"Cette feuille Google Sheet est plus grande que la limite d'importation de "
+"%s Mo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsLinkReader.php:233
+msgid "The Google Sheet returned an empty file."
+msgstr "La feuille Google a renvoyé un fichier vide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:72
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:114
+msgid "The Google service account key needs client_email and private_key."
+msgstr ""
+"La clé du compte de service Google nécessite client_email et private_key."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:76
+msgid "The Google service account private key could not be read."
+msgstr "La clé privée du compte de service Google n'a pas pu être lue."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:96
+msgid "The Google service account JWT could not be signed."
+msgstr "Le compte de service Google JWT n'a pas pu être signé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:126
+msgid "The HTTP client cannot request a Google access token."
+msgstr "Le client HTTP ne peut pas demander un jeton d'accès Google."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:147
+msgid ""
+"Google refused the service account key. Check that the key is active and the "
+"Sheets API is enabled."
+msgstr ""
+"Google a refusé la clé du compte de service. Vérifiez que la clé est active "
+"et que l'API Sheets est activée."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:151
+msgid "Google did not return an access token for this service account."
+msgstr "Google n'a pas renvoyé de jeton d'accès pour ce compte de service."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:177
+msgid "Paste the full Google service account JSON key."
+msgstr "Collez la clé JSON complète du compte de service Google."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:185
+msgid "Paste the Google Sheet link or its spreadsheet id."
+msgstr "Collez le lien Google Sheet ou son identifiant de feuille de calcul."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:211
+#, php-format
+msgid ""
+"This Google Sheet was not shared with the service account. Share it as "
+"Viewer with %s."
+msgstr ""
+"Cette feuille Google n'a pas été partagée avec le compte de service. "
+"Partagez-le en tant que spectateur avec %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/GoogleSheetsServiceAccountReader.php:218
+msgid "The Google Sheet returned no rows for that tab and range."
+msgstr ""
+"La feuille Google n'a renvoyé aucune ligne pour cet onglet et cette plage."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:130
+msgid "This JSON source has no content."
+msgstr "Cette source JSON n'a aucun contenu."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:144
+#, php-format
+msgid "This feed is not valid JSON: %s"
+msgstr "Ce flux n'est pas un JSON valide : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:148
+msgid "This feed is empty JSON."
+msgstr "Ce flux est un JSON vide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:155
+#, php-format
+msgid "The JSON path \"%s\" was not found in the feed."
+msgstr "Le chemin JSON \"%s\" n'a pas été trouvé dans le flux."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/JsonReader.php:162
+msgid "The selected JSON value must be an object or a list."
+msgstr "La valeur JSON sélectionnée doit être un objet ou une liste."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:70
+msgid "Enter a SELECT query."
+msgstr "Saisissez une requête SELECT."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:73
+msgid "The query contains an invalid character."
+msgstr "La requête contient un caractère non valide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:76
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:497
+msgid "Semicolons are not allowed in a database query."
+msgstr ""
+"Les points-virgules ne sont pas autorisés dans une requête de base de "
+"données."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:81
+msgid "Only a single SELECT or WITH ... SELECT query is allowed."
+msgstr "Une seule requête SELECT ou WITH ... SELECT est autorisée."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:84
+msgid "A WITH query must contain a SELECT."
+msgstr "Une requête AVEC doit contenir un SELECT."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:87
+msgid "INTO is not allowed in a read-only query."
+msgstr "INTO n'est pas autorisé dans une requête en lecture seule."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:88
+msgid "FOR UPDATE is not allowed in a read-only query."
+msgstr "FOR UPDATE n’est pas autorisé dans une requête en lecture seule."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:89
+msgid "FOR SHARE is not allowed in a read-only query."
+msgstr "FOR SHARE n’est pas autorisé dans une requête en lecture seule."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:90
+msgid "LOCK is not allowed in a read-only query."
+msgstr "LOCK n'est pas autorisé dans une requête en lecture seule."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:91
+msgid "OUTFILE is not allowed in a read-only query."
+msgstr "OUTFILE n'est pas autorisé dans une requête en lecture seule."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:92
+msgid "DUMPFILE is not allowed in a read-only query."
+msgstr "DUMPFILE n'est pas autorisé dans une requête en lecture seule."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:93
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:94
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:95
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:96
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:97
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:98
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:99
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:100
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:101
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:102
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:103
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:104
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:105
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:106
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:107
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:108
+msgid "Only SELECT queries are allowed."
+msgstr "Seules les requêtes SELECT sont autorisées."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:109
+msgid "LOAD_FILE is not allowed."
+msgstr "LOAD_FILE n'est pas autorisé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:110
+msgid "SLEEP is not allowed."
+msgstr "LE SOMMEIL n’est pas autorisé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:111
+msgid "BENCHMARK is not allowed."
+msgstr "Le BENCHMARK n’est pas autorisé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:112
+msgid "GET_LOCK is not allowed."
+msgstr "GET_LOCK n'est pas autorisé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:113
+msgid "RELEASE_LOCK is not allowed."
+msgstr "RELEASE_LOCK is not allowed."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:114
+msgid "PREPARE is not allowed."
+msgstr "PREPARE n’est pas autorisé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:136
+msgid "The site database prefix contains unexpected characters."
+msgstr ""
+"Le préfixe de la base de données du site contient des caractères inattendus."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:183
+msgid "The site database tables could not be listed."
+msgstr ""
+"Les tables de la base de données du site n'ont pas pu être répertoriées."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:200
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:260
+msgid "That table is not in this site's database."
+msgstr "Ce tableau ne figure pas dans la base de données de ce site."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:206
+msgid "The table columns could not be read."
+msgstr "Les colonnes du tableau n'ont pas pu être lues."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:229
+msgid "Only site administrators can read the site database."
+msgstr ""
+"Seuls les administrateurs du site peuvent lire la base de données du site."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:232
+msgid "Database SQL sources are switched off on this site."
+msgstr "Les sources SQL des bases de données sont désactivées sur ce site."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:256
+msgid "Choose a table from this site's database."
+msgstr "Choisissez une table dans la base de données de ce site."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:278
+#, php-format
+msgid "The column \"%s\" is not in that table."
+msgstr "La colonne \"%s\" ne figure pas dans ce tableau."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:315
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:322
+#, php-format
+msgid "The database query failed: %s"
+msgstr "La requête de base de données a échoué : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:344
+msgid "The database query failed."
+msgstr "La requête de base de données a échoué."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:415
+msgid "The site database is not available."
+msgstr "La base de données du site n'est pas disponible."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:500
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:503
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:506
+msgid "Comments are not allowed in a database query."
+msgstr ""
+"Les commentaires ne sont pas autorisés dans une requête de base de données."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/MySqlReader.php:511
+msgid "The query has an unclosed quote."
+msgstr "La requête comporte une citation non fermée."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:61
+msgid "Paste the OneDrive or SharePoint link."
+msgstr "Collez le lien OneDrive ou SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:68
+msgid "That does not look like a OneDrive or SharePoint link."
+msgstr "Cela ne ressemble pas à un lien OneDrive ou SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:73
+msgid "Use the https:// OneDrive or SharePoint link."
+msgstr "Utilisez le lien https:// OneDrive ou SharePoint."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:84
+msgid "Only 1drv.ms, onedrive.live.com and SharePoint links are accepted."
+msgstr ""
+"Seuls les liens 1drv.ms, onedrive.live.com et SharePoint sont acceptés."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:158
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:174
+msgid ""
+"This link needs a Microsoft sign-in. Set the file to 'Anyone with the link "
+"can view', or use a CSV export."
+msgstr ""
+"Ce lien nécessite une connexion Microsoft. Définissez le fichier sur « Toute "
+"personne disposant du lien peut consulter » ou utilisez une exportation CSV."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:161
+#, php-format
+msgid "OneDrive answered with HTTP %s."
+msgstr "OneDrive a répondu avec HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:164
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:143
+#, php-format
+msgid "This file is larger than the %s MB import limit."
+msgstr "Ce fichier est plus volumineux que la limite d'importation de %s Mo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/OneDriveLinkReader.php:167
+msgid "The OneDrive link returned an empty file."
+msgstr "Le lien OneDrive a renvoyé un fichier vide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/ReaderFactory.php:63
+#, php-format
+msgid "There is no reader for the source type \"%s\"."
+msgstr "Il n'existe pas de lecteur pour le type de source \"%s\"."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:72
+msgid "Enter the API URL."
+msgstr "Saisissez l'URL de l'API."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:76
+msgid "Choose a supported pagination mode."
+msgstr "Choisissez un mode de pagination pris en charge."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:136
+msgid "The API response is larger than the import limit."
+msgstr "La réponse de l'API est supérieure à la limite d'importation."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:140
+msgid "The API did not return valid JSON."
+msgstr "L'API n'a pas renvoyé un JSON valide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:143
+msgid "The API returned JSON that is not a list of records."
+msgstr "L'API a renvoyé un JSON qui n'est pas une liste d'enregistrements."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:163
+#, php-format
+msgid "The API returned more than %d records; narrow the query."
+msgstr "L'API a renvoyé plus de %d enregistrements ; affiner la requête."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:255
+#, php-format
+msgid "The API answered with HTTP %s."
+msgstr "L'API a répondu avec HTTP %s."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:258
+#, php-format
+msgid "The API response is larger than the %s MB import limit."
+msgstr "La réponse de l'API est supérieure à la limite d'importation de %s Mo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:261
+msgid "The API returned an empty response."
+msgstr "L'API a renvoyé une réponse vide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/RestJsonReader.php:338
+#, php-format
+msgid "The JSON path \"%s\" was not found in the API response."
+msgstr "Le chemin JSON « %s » n'a pas été trouvé dans la réponse de l'API."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:58
+msgid "This file looks like JSON. Use the JSON source type."
+msgstr "Ce fichier ressemble à JSON. Utilisez le type de source JSON."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:85
+msgid ""
+"Reading XLSX, XLS and ODS files needs the spreadsheet engine, which this "
+"plugin does not include. Upload a CSV file instead."
+msgstr ""
+"La lecture des fichiers XLSX, XLS et ODS nécessite le moteur de feuille de "
+"calcul, que ce plugin n'inclut pas. Téléchargez plutôt un fichier CSV."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:130
+msgid "The file could not be read."
+msgstr "Le fichier n'a pas pu être lu."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:134
+msgid "This source has no file or content."
+msgstr "Cette source n'a ni fichier ni contenu."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:176
+msgid "The CSV file could not be opened."
+msgstr "Le fichier CSV n'a pas pu être ouvert."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:191
+#, php-format
+msgid "This CSV has more than %1$d columns; the limit is %2$d."
+msgstr "Ce CSV comporte plus de %1$d colonnes ; la limite est %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:196
+#, php-format
+msgid "This CSV has more than %1$d cells; the limit is %2$d."
+msgstr "Ce CSV contient plus de %1$d cellules ; la limite est %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:269
+#, php-format
+msgid "The spreadsheet could not be read: %s"
+msgstr "La feuille de calcul n'a pas pu être lue : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:277
+#, php-format
+msgid "There is no sheet called \"%s\" in this file."
+msgstr "Il n'y a pas de feuille appelée \"%s\" dans ce fichier."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:293
+#, php-format
+msgid "This sheet has more than %1$d cells; the limit is %2$d."
+msgstr "Cette feuille contient plus de %1$d cellules ; la limite est %2$d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/SpreadsheetReader.php:627
+#, php-format
+msgid "The file type \"%s\" needs a different reader."
+msgstr "Le type de fichier \"%s\" nécessite un lecteur différent."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:117
+#, php-format
+msgid "The feed answered with HTTP %d."
+msgstr "Le flux a répondu avec HTTP %d."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:123
+#, php-format
+msgid "The feed is larger than the %s MB import limit."
+msgstr "Le flux est supérieur à la limite d'importation de %s Mo."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:126
+msgid "The feed returned an empty response."
+msgstr "Le flux a renvoyé une réponse vide."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:183
+msgid "This source has no URL."
+msgstr "Cette source n'a pas d'URL."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:188
+msgid "That does not look like a web address."
+msgstr "Cela ne ressemble pas à une adresse Web."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:191
+msgid "Web addresses with a username or password are not allowed."
+msgstr ""
+"Les adresses Web avec un nom d'utilisateur ou un mot de passe ne sont pas "
+"autorisées."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:196
+msgid "Only http and https links can be imported."
+msgstr "Seuls les liens http et https peuvent être importés."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:204
+msgid "Use an https link. Plain http is refused unless the site allows it."
+msgstr ""
+"Utilisez un lien https. Le http simple est refusé sauf si le site le permet."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:210
+#: vendor-prefixed/cokama/import-core/src/Reader/UrlReader.php:230
+msgid "Private and local addresses cannot be imported."
+msgstr "Les adresses privées et locales ne peuvent pas être importées."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:31
+msgid "The URL reader needs WordPress to be loaded."
+msgstr "Le lecteur d'URL a besoin que WordPress soit chargé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:36
+#, php-format
+msgid "The feed could not be reached: %s"
+msgstr "Le flux n'a pas pu être atteint : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:61
+msgid "The REST reader needs WordPress to be loaded."
+msgstr "Le lecteur REST a besoin de WordPress pour être chargé."
+
+#: vendor-prefixed/cokama/import-core/src/Reader/WpHttpClient.php:66
+msgid "The sign-in service could not be reached."
+msgstr "Le service de connexion n'a pas pu être atteint."
+
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:66
+msgid "This table is not published."
+msgstr "Ce tableau n'est pas publié."
+
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:83
+#: vendor-prefixed/cokama/import-core/src/Rest/Routes.php:88
+msgid "Unknown table."
+msgstr "Tableau inconnu."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:70
+msgid "WP-Cron is off and a server cron is reaching the imports."
+msgstr "WP-Cron est désactivé et un serveur cron atteint les importations."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:72
+msgid ""
+"WP-Cron is off and no server cron has reached the imports yet. Add the "
+"server cron line below."
+msgstr ""
+"WP-Cron est désactivé et aucun cron de serveur n'a encore atteint les "
+"importations. Ajoutez la ligne cron du serveur ci-dessous."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:74
+msgid "Imports are running through WP-Cron."
+msgstr "Les importations s'effectuent via WP-Cron."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:76
+msgid ""
+"No import has run yet. WP-Cron only runs when the site gets a page view; add "
+"a server cron for reliability."
+msgstr ""
+"Aucune importation n'a encore été effectuée. WP-Cron ne s'exécute que "
+"lorsque le site affiche une page ; ajoutez un serveur cron pour plus de "
+"fiabilité."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/CronHealth.php:78
+msgid ""
+"WP-Cron has not run an import recently. Low-traffic sites should add the "
+"server cron line below."
+msgstr ""
+"WP-Cron n'a pas effectué d'importation récemment. Les sites à faible trafic "
+"doivent ajouter la ligne cron du serveur ci-dessous."
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:67
+msgid "Every minute"
+msgstr "Chaque minute"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:68
+msgid "Every 2 minutes"
+msgstr "Toutes les 2 minutes"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:69
+msgid "Every 5 minutes"
+msgstr "Toutes les 5 minutes"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:70
+msgid "Every 15 minutes"
+msgstr "Toutes les 15 minutes"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:71
+msgid "Every 30 minutes"
+msgstr "Toutes les 30 minutes"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:72
+msgid "Hourly"
+msgstr "Horaire"
+
+#: vendor-prefixed/cokama/import-core/src/Schedule/Scheduler.php:73
+msgid "Daily"
+msgstr "Quotidiennement"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:164
+#, php-format
+msgid "Import recovered: %s"
+msgstr "Importation récupérée : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:165
+#, php-format
+msgid ""
+"The import \"%1$s\" is working again.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+"L'import \"%1$s\" fonctionne à nouveau.\n"
+"\n"
+"%2$s\n"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:167
+#, php-format
+msgid "Import failed: %s"
+msgstr "Échec de l'importation : %s"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Alert.php:168
+#, php-format
+msgid ""
+"The import \"%1$s\" has stopped working. The last good data is still on the "
+"site.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+"L'import \"%1$s\" a cessé de fonctionner. Les dernières bonnes données sont "
+"toujours sur le site.\n"
+"\n"
+"%2$s\n"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:258
+#, php-format
+msgid "Unsupported cached table schema: %d"
+msgstr "Schéma de table en cache non pris en charge : %d"
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:359
+msgid "This table could not be saved because it contains invalid text."
+msgstr ""
+"Ce tableau n'a pas pu être enregistré car il contient du texte non valide."
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Cache.php:375
+msgid "Stored table data is corrupt."
+msgstr "Les données de la table stockée sont corrompues."
+
+#: vendor-prefixed/cokama/import-core/src/Storage/Store.php:37
+msgid ""
+"Storage prefixes may only contain lowercase letters, numbers and underscores "
+"(up to 40 characters)."
+msgstr ""
+"Les préfixes de stockage ne peuvent contenir que des lettres minuscules, des "
+"chiffres et des traits de soulignement (jusqu'à 40 caractères)."
+
+#: vendor-prefixed/cokama/import-core/src/Style/StyleRegistry.php:100
+#, php-format
+msgid ""
+"This sheet uses more than %d distinct cell styles. Turn off \"keep styles\" "
+"to import it."
+msgstr ""
+"Cette feuille utilise plus de %d styles de cellules distincts. Désactivez "
+"« conserver les styles » pour l'importer."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:38
+msgid "The secret could not be encrypted."
+msgstr "Le secret n'a pas pu être chiffré."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:56
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:62
+msgid "The stored secret could not be read."
+msgstr "Le secret stocké n'a pas pu être lu."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:67
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:71
+msgid "The stored secret could not be read on this site."
+msgstr "Le secret stocké n'a pas pu être lu sur ce site."
+
+#: vendor-prefixed/cokama/import-core/src/Support/SecretBox.php:97
+msgid ""
+"The site secret keys are not configured, so keys cannot be stored securely."
+msgstr ""
+"Les clés secrètes du site ne sont pas configurées, les clés ne peuvent donc "
+"pas être stockées en toute sécurité."
+
+#: vendor-prefixed/cokama/import-core/src/Support/TempFile.php:32
+msgid "Could not create a temporary file for the upload."
+msgstr "Impossible de créer un fichier temporaire pour le téléchargement."
+
+#: vendor-prefixed/cokama/import-core/src/Support/TempFile.php:37
+msgid "Could not write the temporary upload file."
+msgstr "Impossible d'écrire le fichier de téléchargement temporaire."
+
+#: vendor-prefixed/cokama/import-core/src/Sync/Importer.php:106
+msgid "The feed returned no rows."
+msgstr "Le flux n’a renvoyé aucune ligne."
+
+#: vendor-prefixed/cokama/import-core/src/Sync/Importer.php:110
+msgid "The feed columns changed. The last good data is still shown."
+msgstr ""
+"Les colonnes de flux ont changé. Les dernières bonnes données sont toujours "
+"affichées."
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:51
+msgid "Clean"
+msgstr "Épuré"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:80
+msgid "Minimal"
+msgstr "Minimal"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:109
+msgid "Striped"
+msgstr "Rayé"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:138
+msgid "Bold"
+msgstr "Audacieux"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:167
+msgid "Dark"
+msgstr "Sombre"
+
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:196
+msgid "Soft cards"
+msgstr "Cartes douces"
+
+#. translators: 1: colour pair name, 2: theme name.
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:483
+#, php-format
+msgid ""
+"The %1$s in the %2$s theme is hard to read. Choose a darker or lighter "
+"accent colour."
+msgstr ""
+"Le %1$s dans le thème %2$s est difficile à lire. Choisissez une couleur "
+"d'accent plus foncée ou plus claire."
+
+#. translators: 1: theme name.
+#: vendor-prefixed/cokama/import-core/src/Theme/Theme.php:499
+#, php-format
+msgid ""
+"The accent colour is too pale to read as a heading in the %s theme. Choose a "
+"darker colour."
+msgstr ""
+"La couleur d'accent est trop pâle pour être lue comme un en-tête dans le "
+"thème %s. Choisissez une couleur plus foncée."
+
+#. Plugin Name of the plugin
+#: cokama-timetables.php src/Admin/Admin.php:73 src/Plugin.php:91
+msgid "Cokama Timetables"
+msgstr "Cokama Timetables"
+
+#. Plugin URI of the plugin
+#: cokama-timetables.php
+msgid "https://cokama.com/tools/cokama-timetables/"
+msgstr "https://cokama.com/tools/cokama-timetables/"
+
+#. Description of the plugin
+#: cokama-timetables.php
+msgid ""
+"Build class and activity timetables with days, repeat rules and times, then "
+"show them grouped by day."
+msgstr ""
+"Créez des horaires de cours et d'activités avec des jours, répétez les "
+"règles et les horaires, puis affichez-les regroupés par jour."
+
+#. Author of the plugin
+#: cokama-timetables.php
+msgid "iWorks Ireland"
+msgstr "iWorks Irlande"
+
+#. Author URI of the plugin
+#: cokama-timetables.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#: src/Admin/Admin.php:74 src/Admin/Admin.php:177 src/Storage/Timetables.php:31
+msgid "Timetables"
+msgstr "Timetables"
+
+#: src/Admin/Admin.php:102 src/Admin/Admin.php:898
+msgid "Order saved."
+msgstr "Commande enregistrée."
+
+#: src/Admin/Admin.php:103
+msgid "That did not save. Reload and try again."
+msgstr "Cela n'a pas sauvé. Rechargez et réessayez."
+
+#: src/Admin/Admin.php:104 assets/js/admin.js:462
+msgid "Copied"
+msgstr "Copié"
+
+#: src/Admin/Admin.php:105 src/Admin/Admin.php:214 src/Admin/Admin.php:359
+msgid "Copy"
+msgstr "Copier"
+
+#: src/Admin/Admin.php:106 src/Admin/Admin.php:351 assets/js/admin.js:232
+msgid "Add a name and a time to see the preview."
+msgstr "Ajoutez un nom et une heure pour voir l'aperçu."
+
+#: src/Admin/Admin.php:107
+msgid "Delete this? This cannot be undone."
+msgstr "Supprimer ceci ? Cela ne peut pas être annulé."
+
+#: src/Admin/Admin.php:138 src/Admin/Admin.php:924
+msgid "You do not have permission to manage timetables."
+msgstr "Vous n'avez pas la permission de gérer les horaires."
+
+#: src/Admin/Admin.php:178
+msgid "Add timetable"
+msgstr "Ajouter un emploi du temps"
+
+#: src/Admin/Admin.php:179
+msgid "Settings"
+msgstr "Réglages"
+
+#: src/Admin/Admin.php:189
+msgid "No timetables yet"
+msgstr "Pas encore d'horaires"
+
+#: src/Admin/Admin.php:190
+msgid ""
+"A timetable is a list of classes or activities, grouped by day. Start with "
+"the name and the venue, then add the activities."
+msgstr ""
+"Un emploi du temps est une liste de cours ou d'activités, regroupés par "
+"jour. Commencez par le nom et le lieu, puis ajoutez les activités."
+
+#: src/Admin/Admin.php:191
+msgid "Add your first timetable"
+msgstr "Ajoutez votre premier horaire"
+
+#: src/Admin/Admin.php:196 src/Elementor/Widget.php:122
+#: src/Storage/Timetables.php:32 block/index.js:28 block/index.js:30
+msgid "Timetable"
+msgstr "Emploi du temps"
+
+#: src/Admin/Admin.php:197
+msgid "Venue"
+msgstr "Lieu"
+
+#: src/Admin/Admin.php:198 src/Admin/Admin.php:325
+msgid "Activities"
+msgstr "Activités"
+
+#: src/Admin/Admin.php:199
+msgid "Shortcode"
+msgstr "Code court"
+
+#: src/Admin/Admin.php:200
+msgid "Actions"
+msgstr "Actions"
+
+#: src/Admin/Admin.php:215 src/Admin/Admin.php:426
+msgid "Edit"
+msgstr "Modifier"
+
+#: src/Admin/Admin.php:215
+msgid "Delete this timetable and all its activities?"
+msgstr "Supprimer cet horaire et toutes ses activités ?"
+
+#: src/Admin/Admin.php:215 src/Admin/Admin.php:428
+msgid "Delete"
+msgstr "Supprimer"
+
+#: src/Admin/Admin.php:236 src/Admin/Admin.php:894 src/Admin/Admin.php:1011
+msgid "That timetable could not be found."
+msgstr "Ce calendrier n'a pas pu être trouvé."
+
+#: src/Admin/Admin.php:252
+msgid "What's on?"
+msgstr "Qu'est-ce qui se passe ?"
+
+#: src/Admin/Admin.php:253 src/Admin/Admin.php:599
+msgid "All timetables"
+msgstr "Tous les horaires"
+
+#: src/Admin/Admin.php:262
+msgid "Name and venue"
+msgstr "Nom et lieu"
+
+#: src/Admin/Admin.php:263
+msgid "Timetable name"
+msgstr "Nom de l'horaire"
+
+#: src/Admin/Admin.php:264
+msgid "Community classes"
+msgstr "Cours communautaires"
+
+#: src/Admin/Admin.php:265
+msgid "Venue or room"
+msgstr "Lieu ou salle"
+
+#: src/Admin/Admin.php:266
+msgid "Main hall"
+msgstr "Salle principale"
+
+#: src/Admin/Admin.php:269
+msgid "Display settings"
+msgstr "Paramètres d'affichage"
+
+#: src/Admin/Admin.php:272 src/Admin/Admin.php:607
+msgid "Default view"
+msgstr "Vue par défaut"
+
+#: src/Admin/Admin.php:279 src/Elementor/Widget.php:167 block/index.js:50
+msgid "Theme"
+msgstr "Thème"
+
+#: src/Admin/Admin.php:287
+msgid "Accent colour"
+msgstr "Couleur d'accent"
+
+#: src/Admin/Admin.php:292
+msgid "Show the filter chips"
+msgstr "Afficher les puces de filtre"
+
+#: src/Admin/Admin.php:293 block/index.js:83
+msgid "Show the Today button"
+msgstr "Afficher le bouton Aujourd'hui"
+
+#: src/Admin/Admin.php:294
+msgid "Highlight what is happening now"
+msgstr "Mettez en évidence ce qui se passe actuellement"
+
+#: src/Admin/Admin.php:295
+msgid "Show the leader"
+msgstr "Montrer au leader"
+
+#: src/Admin/Admin.php:296
+msgid "Show the phone link"
+msgstr "Afficher le lien téléphonique"
+
+#: src/Admin/Admin.php:297
+msgid "Show the email link"
+msgstr "Afficher le lien e-mail"
+
+#: src/Admin/Admin.php:298
+msgid "Show the level badge"
+msgstr "Afficher le badge de niveau"
+
+#: src/Admin/Admin.php:299
+msgid "Show the repeat rule"
+msgstr "Afficher la règle de répétition"
+
+#: src/Admin/Admin.php:300
+msgid "Show the venue line"
+msgstr "Afficher la ligne du lieu"
+
+#: src/Admin/Admin.php:308
+msgid "Save timetable"
+msgstr "Enregistrer l'horaire"
+
+#: src/Admin/Admin.php:308
+msgid "Create timetable"
+msgstr "Créer un calendrier"
+
+#. translators: %s: shortcode.
+#: src/Admin/Admin.php:312
+#, php-format
+msgid "Paste %s into a page, a block or the Elementor widget."
+msgstr "Collez %s dans une page, un bloc ou le widget Elementor."
+
+#: src/Admin/Admin.php:327
+msgid "No activities yet. Add the first one below."
+msgstr "Aucune activité pour l'instant. Ajoutez le premier ci-dessous."
+
+#: src/Admin/Admin.php:334
+msgid ""
+"Drag a row by its handle to reorder. The order is used on the page within "
+"each day."
+msgstr ""
+"Faites glisser une ligne par sa poignée pour la réorganiser. La commande est "
+"utilisée sur la page chaque jour."
+
+#: src/Admin/Admin.php:345
+msgid "Live preview"
+msgstr "Aperçu en direct"
+
+#: src/Admin/Admin.php:346
+msgid "Preview size"
+msgstr "Taille de l'aperçu"
+
+#: src/Admin/Admin.php:347
+msgid "Desktop"
+msgstr "Bureau"
+
+#: src/Admin/Admin.php:357
+msgid "On the page"
+msgstr "Sur la page"
+
+#: src/Admin/Admin.php:360
+msgid ""
+"Or add the Cokama Timetable block or Elementor widget and pick this "
+"timetable."
+msgstr ""
+"Ou ajoutez le bloc Cokama Timetable ou le widget Elementor et choisissez cet "
+"horaire."
+
+#: src/Admin/Admin.php:403
+msgid "Drag to reorder"
+msgstr "Faites glisser pour réorganiser"
+
+#: src/Admin/Admin.php:427
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+#: src/Admin/Admin.php:428
+msgid "Delete this activity?"
+msgstr "Supprimer cette activité ?"
+
+#: src/Admin/Admin.php:463
+msgid "Edit activity"
+msgstr "Modifier l'activité"
+
+#: src/Admin/Admin.php:463
+msgid "Add an activity"
+msgstr "Ajouter une activité"
+
+#: src/Admin/Admin.php:464
+msgid "A name and at least one session with a start and end time are required."
+msgstr ""
+"Un nom et au moins une session avec une heure de début et de fin sont requis."
+
+#: src/Admin/Admin.php:466
+msgid "Activity name"
+msgstr "Nom de l'activité"
+
+#: src/Admin/Admin.php:475
+msgid "Add another session"
+msgstr "Ajouter une autre session"
+
+#: src/Admin/Admin.php:477
+msgid "Contact and details"
+msgstr "Contact et détails"
+
+#: src/Admin/Admin.php:479
+msgid "Leader"
+msgstr "Chef"
+
+#: src/Admin/Admin.php:481
+msgid "Level"
+msgstr "Niveau"
+
+#: src/Admin/Admin.php:482
+msgid "All welcome"
+msgstr "Bienvenue à tous"
+
+#: src/Admin/Admin.php:490
+msgid "Category"
+msgstr "Catégorie"
+
+#: src/Admin/Admin.php:492
+msgid "Description (behind More info)"
+msgstr "Description (derrière Plus d'infos)"
+
+#: src/Admin/Admin.php:504
+msgid "Save activity"
+msgstr "Enregistrer l'activité"
+
+#: src/Admin/Admin.php:504
+msgid "Add activity"
+msgstr "Ajouter une activité"
+
+#: src/Admin/Admin.php:506
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/Admin/Admin.php:531
+msgid "Session"
+msgstr "Séance"
+
+#: src/Admin/Admin.php:533 src/Admin/Admin.php:535
+msgid "Days"
+msgstr "Jours"
+
+#: src/Admin/Admin.php:542
+msgid "Repeat"
+msgstr "Répéter"
+
+#: src/Admin/Admin.php:548
+msgid "Starts"
+msgstr "Commence"
+
+#: src/Admin/Admin.php:550
+msgid "Ends"
+msgstr "Se termine"
+
+#: src/Admin/Admin.php:555
+msgid "A date in a week it runs"
+msgstr "Un rendez-vous dans une semaine ça court"
+
+#: src/Admin/Admin.php:557
+msgid "It runs that week, then every second week after it."
+msgstr ""
+"Il se déroule cette semaine-là, puis toutes les deux semaines par la suite."
+
+#: src/Admin/Admin.php:561
+msgid "Which one"
+msgstr "Lequel"
+
+#: src/Admin/Admin.php:564 src/Schedule/Schedule.php:461
+msgid "1st"
+msgstr "1er"
+
+#: src/Admin/Admin.php:565 src/Schedule/Schedule.php:462
+msgid "2nd"
+msgstr "2ème"
+
+#: src/Admin/Admin.php:566 src/Schedule/Schedule.php:463
+msgid "3rd"
+msgstr "3ème"
+
+#: src/Admin/Admin.php:567 src/Schedule/Schedule.php:464
+msgid "4th"
+msgstr "4ème"
+
+#: src/Admin/Admin.php:568
+msgid "Last"
+msgstr "Dernier"
+
+#: src/Admin/Admin.php:572
+msgid "weekday of the month"
+msgstr "jour de la semaine du mois"
+
+#: src/Admin/Admin.php:576
+msgid "The date"
+msgstr "La date"
+
+#: src/Admin/Admin.php:581
+msgid "First date (optional)"
+msgstr "Premier rendez-vous (facultatif)"
+
+#: src/Admin/Admin.php:583
+msgid "Last date (optional)"
+msgstr "Dernière date (facultatif)"
+
+#: src/Admin/Admin.php:587
+msgid "Remove this session"
+msgstr "Supprimer cette session"
+
+#: src/Admin/Admin.php:598
+msgid "Timetable settings"
+msgstr "Paramètres des horaires"
+
+#: src/Admin/Admin.php:614
+msgid "Default theme for new timetables"
+msgstr "Thème par défaut pour les nouveaux horaires"
+
+#: src/Admin/Admin.php:622
+msgid "Week starts on"
+msgstr "La semaine commence le"
+
+#: src/Admin/Admin.php:625 src/Support/Config.php:187
+msgid "Monday"
+msgstr "lundi"
+
+#: src/Admin/Admin.php:626 src/Support/Config.php:193
+msgid "Sunday"
+msgstr "dimanche"
+
+#: src/Admin/Admin.php:632
+msgid "Remove all timetable data when the plugin is uninstalled"
+msgstr "Remove all timetable data when the plugin is uninstalled"
+
+#: src/Admin/Admin.php:633
+msgid "Leave this off to keep your timetables if you uninstall the plugin."
+msgstr ""
+"Laissez cette option désactivée pour conserver vos horaires si vous "
+"désinstallez le plugin."
+
+#: src/Admin/Admin.php:635
+msgid "Save settings"
+msgstr "Enregistrer les paramètres"
+
+#: src/Admin/Admin.php:885
+msgid "You do not have permission to do that."
+msgstr "Vous n'avez pas la permission de faire cela."
+
+#: src/Admin/Admin.php:1007
+msgid "Saved."
+msgstr "Enregistré."
+
+#: src/Admin/Admin.php:1008
+msgid "Deleted."
+msgstr "Supprimé."
+
+#: src/Admin/Admin.php:1009
+msgid "Duplicated."
+msgstr "Dupliqué."
+
+#: src/Admin/Admin.php:1010
+msgid "Give the timetable or activity a name."
+msgstr "Donnez un nom à l’horaire ou à l’activité."
+
+#: src/Admin/Admin.php:1012
+msgid "Choose at least one day for each session."
+msgstr "Choisissez au moins un jour pour chaque session."
+
+#: src/Admin/Admin.php:1013
+msgid "The end time must be after the start time."
+msgstr "L'heure de fin doit être postérieure à l'heure de début."
+
+#: src/Admin/Admin.php:1014
+msgid "That did not save. Check the fields and try again."
+msgstr "Cela n'a pas sauvé. Vérifiez les champs et réessayez."
+
+#: src/Admin/Admin.php:1015
+msgid "Saved. The phone number has unusual characters, so check it."
+msgstr ""
+"Enregistré. Le numéro de téléphone comporte des caractères inhabituels, "
+"alors vérifiez-le."
+
+#: src/Admin/Admin.php:1016
+msgid "Saved, but that email address did not look valid."
+msgstr "Enregistré, mais cette adresse e-mail ne semble pas valide."
+
+#: src/Admin/Admin.php:1050
+msgid ""
+"Want several rooms, a week grid and clash warnings? Cokama All Access: every "
+"Cokama Pro plugin, $10/year + VAT, 30-day money-back"
+msgstr ""
+"Vous voulez plusieurs salles, une grille hebdomadaire et des avertissements "
+"de conflits ? Cokama All Access : chaque plugin Cokama Pro, 10 $/an + TVA, "
+"remboursement sous 30 jours"
+
+#: src/Admin/Admin.php:1052
+msgid "Dismiss"
+msgstr "Rejeter"
+
+#: src/Cli/Demo.php:47
+msgid "Create the Newtownpark Pastoral Centre demo timetable."
+msgstr "Créez le calendrier de démonstration du Newtownpark Pastoral Center."
+
+#: src/Cli/Demo.php:53
+msgid "Timetable title. Defaults to the fixture name."
+msgstr "Titre de l'horaire. La valeur par défaut est le nom de l'appareil."
+
+#. translators: %s: fixture file path.
+#: src/Cli/Demo.php:69
+#, php-format
+msgid "The demo fixture is missing: %s"
+msgstr "Le luminaire de démonstration est manquant : %s"
+
+#: src/Cli/Demo.php:76
+msgid "The demo fixture could not be read."
+msgstr "Le luminaire de démonstration n'a pas pu être lu."
+
+#: src/Cli/Demo.php:86
+msgid "Could not create the timetable."
+msgstr "Impossible de créer le calendrier."
+
+#. translators: 1: timetable id, 2: timetable title.
+#: src/Cli/Demo.php:88
+#, php-format
+msgid "Created timetable #%1$d %2$s"
+msgstr "Calendrier créé #%1$d %2$s"
+
+#. translators: 1: timetable id, 2: timetable title.
+#: src/Cli/Demo.php:91
+#, php-format
+msgid "Using existing timetable #%1$d %2$s"
+msgstr "Utilisation de l'horaire existant #%1$d %2$s"
+
+#. translators: %d: number of activities.
+#: src/Cli/Demo.php:96
+#, php-format
+msgid "That timetable already has %d activity, so nothing was imported."
+msgid_plural ""
+"That timetable already has %d activities, so nothing was imported."
+msgstr[0] "Ce calendrier a déjà une activité %d, donc rien n'a été importé."
+msgstr[1] ""
+"Ce calendrier comporte déjà des activités %d, donc rien n'a été importé."
+
+#. translators: %s: shortcode.
+#: src/Cli/Demo.php:97 src/Cli/Demo.php:138
+#, php-format
+msgid "Shortcode: %s"
+msgstr "Code court : %s"
+
+#. translators: 1: imported count, 2: skipped count.
+#: src/Cli/Demo.php:134
+#, php-format
+msgid "Imported %1$d activity, skipped %2$d."
+msgid_plural "Imported %1$d activities, skipped %2$d."
+msgstr[0] "Activité %1$d importée, %2$d ignorée."
+msgstr[1] "Activités %1$d importées, %2$d ignorées."
+
+#. translators: %d: imported activity count.
+#: src/Cli/Demo.php:136
+#, php-format
+msgid "Imported %1$d activity."
+msgid_plural "Imported %1$d activities."
+msgstr[0] "Activité %1$d importée."
+msgstr[1] "Activités %1$d importées."
+
+#: src/Elementor/Elementor.php:39
+msgid "Cokama"
+msgstr "Cokama"
+
+#: src/Elementor/Widget.php:61 block/index.js:117
+msgid "Cokama Timetable"
+msgstr "Cokama Horaires"
+
+#: src/Elementor/Widget.php:115 block/index.js:17
+msgid "Choose a timetable"
+msgstr "Choisissez un horaire"
+
+#: src/Elementor/Widget.php:128
+msgid "Cokama timetable"
+msgstr "Cokama calendrier"
+
+#: src/Elementor/Widget.php:142
+msgid "Add a timetable"
+msgstr "Ajouter un horaire"
+
+#: src/Elementor/Widget.php:144
+msgid "Manage timetables"
+msgstr "Gérer les horaires"
+
+#: src/Elementor/Widget.php:153 block/index.js:38
+msgid "View"
+msgstr "Voir"
+
+#: src/Elementor/Widget.php:155 src/Elementor/Widget.php:160
+#: src/Elementor/Widget.php:203 block/index.js:41 block/index.js:52
+msgid "Use the timetable setting"
+msgstr "Utiliser le paramètre d'horaire"
+
+#: src/Elementor/Widget.php:177
+msgid "Start on a day"
+msgstr "Commencer un jour"
+
+#: src/Elementor/Widget.php:179
+msgid "today or 2026-12-17"
+msgstr "aujourd'hui ou 2026-12-17"
+
+#: src/Elementor/Widget.php:180
+msgid "Optional. A date, \"today\", or a weekday number 1 to 7."
+msgstr ""
+"Facultatif. Une date, \"aujourd'hui\", ou un jour de la semaine numéro 1 à 7."
+
+#: src/Elementor/Widget.php:187
+msgid "Start on a level"
+msgstr "Commencer à un niveau"
+
+#: src/Elementor/Widget.php:189
+msgid "beginners"
+msgstr "débutants"
+
+#: src/Elementor/Widget.php:194
+msgid "Filter chips"
+msgstr "Puces de filtre"
+
+#: src/Elementor/Widget.php:195
+msgid "Today button"
+msgstr "Bouton Aujourd'hui"
+
+#: src/Elementor/Widget.php:204
+msgid "On"
+msgstr "Sur"
+
+#: src/Elementor/Widget.php:205
+msgid "Off"
+msgstr "Désactivé"
+
+#: src/Elementor/Widget.php:233
+msgid "Choose a Cokama timetable in the widget settings."
+msgstr "Choisissez un horaire Cokama dans les paramètres du widget."
+
+#: src/Frontend/Assets.php:50 src/Frontend/Renderer.php:170
+#: src/Frontend/Renderer.php:347 src/Frontend/Renderer.php:368
+#: assets/js/admin.js:269
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: src/Frontend/Assets.php:51 src/Frontend/Renderer.php:420
+msgid "Happening now"
+msgstr "Cela se passe maintenant"
+
+#: src/Frontend/Renderer.php:133
+msgid "Nothing is scheduled in the next seven days."
+msgstr "Rien n'est prévu dans les sept prochains jours."
+
+#: src/Frontend/Renderer.php:179
+msgid "No sessions match those filters."
+msgstr "Aucune session ne correspond à ces filtres."
+
+#. translators: %s: date.
+#: src/Frontend/Renderer.php:280
+#, php-format
+msgid "Today, %s"
+msgstr "Aujourd'hui, %s"
+
+#: src/Frontend/Renderer.php:311
+msgid "Filter by day"
+msgstr "Filtrer par jour"
+
+#: src/Frontend/Renderer.php:312
+msgid "All days"
+msgstr "Tous les jours"
+
+#: src/Frontend/Renderer.php:321
+msgid "Filter by level"
+msgstr "Filtrer par niveau"
+
+#: src/Frontend/Renderer.php:322
+msgid "All levels"
+msgstr "Tous niveaux"
+
+#: src/Frontend/Renderer.php:394
+msgid "Untitled activity"
+msgstr "Activité sans titre"
+
+#: src/Frontend/Renderer.php:457 assets/js/admin.js:347
+msgid "More info"
+msgstr "Plus d'informations"
+
+#: src/Frontend/Renderer.php:495
+msgid "Edit this timetable"
+msgstr "Modifier cet horaire"
+
+#: src/Frontend/Renderer.php:546
+msgid "Today, "
+msgstr "Aujourd'hui, "
+
+#: src/Plugin.php:95
+msgid "Class and activity timetables with real days, times and repeat rules."
+msgstr ""
+"Horaires des cours et des activités avec jours, heures et règles de "
+"répétition réels."
+
+#: src/Plugin.php:96
+msgid "What is on, day by day."
+msgstr "Ce qui se passe, jour après jour."
+
+#: src/Schedule/Schedule.php:40
+msgid "Every week"
+msgstr "Chaque semaine"
+
+#: src/Schedule/Schedule.php:41
+msgid "Every 2nd week"
+msgstr "Toutes les 2 semaines"
+
+#: src/Schedule/Schedule.php:42
+msgid "A weekday of the month"
+msgstr "Un jour de semaine du mois"
+
+#: src/Schedule/Schedule.php:43 src/Schedule/Schedule.php:331
+msgid "Monday to Friday"
+msgstr "Du lundi au vendredi"
+
+#: src/Schedule/Schedule.php:44
+msgid "One date only"
+msgstr "Un seul rendez-vous"
+
+#. translators: %s: weekday name.
+#: src/Schedule/Schedule.php:337
+#, php-format
+msgid "Last %s of the month"
+msgstr "Dernier %s du mois"
+
+#. translators: 1: ordinal number, 2: weekday name.
+#: src/Schedule/Schedule.php:339
+#, php-format
+msgid "%1$s %2$s of the month"
+msgstr "%1$s %2$s du mois"
+
+#. translators: 1: weekday name, 2: date.
+#: src/Schedule/Schedule.php:344
+#, php-format
+msgid "%1$s %2$s only"
+msgstr "%1$s %2$s uniquement"
+
+#. translators: %s: weekday list.
+#: src/Schedule/Schedule.php:352
+#, php-format
+msgid "Every 2nd %s"
+msgstr "Tous les 2 %s"
+
+#. translators: %s: weekday list.
+#: src/Schedule/Schedule.php:360
+#, php-format
+msgid "Every %s"
+msgstr "Tous les %s"
+
+#. translators: %s: short date.
+#: src/Schedule/Schedule.php:369
+#, php-format
+msgid "next: %s"
+msgstr "suivant : %s"
+
+#. translators: %d: number of hours.
+#: src/Schedule/Schedule.php:397 assets/js/admin.js:34
+#, php-format
+msgid "%d hr"
+msgid_plural "%d hrs"
+msgstr[0] "%d heure"
+msgstr[1] "%d heures"
+
+#. translators: %d: number of minutes.
+#: src/Schedule/Schedule.php:404 assets/js/admin.js:37
+#, php-format
+msgid "%d min"
+msgid_plural "%d mins"
+msgstr[0] "%d minutes"
+msgstr[1] "%d minutes"
+
+#: src/Schedule/Schedule.php:494
+msgid "and"
+msgstr "et"
+
+#. translators: %s: activity name.
+#: src/Storage/Activities.php:225
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (copie)"
+
+#: src/Support/Config.php:168 block/index.js:42
+msgid "List, grouped by day"
+msgstr "List, grouped by day"
+
+#: src/Support/Config.php:169 block/index.js:43
+msgid "Cards"
+msgstr "Cartes"
+
+#: src/Support/Config.php:188
+msgid "Tuesday"
+msgstr "mardi"
+
+#: src/Support/Config.php:189
+msgid "Wednesday"
+msgstr "mercredi"
+
+#: src/Support/Config.php:190
+msgid "Thursday"
+msgstr "jeudi"
+
+#: src/Support/Config.php:191
+msgid "Friday"
+msgstr "vendredi"
+
+#: src/Support/Config.php:192
+msgid "Saturday"
+msgstr "samedi"
+
+#: assets/js/admin.js:491
+msgid "Delete this?"
+msgstr "Supprimer ceci ?"
+
+#: block/index.js:62
+msgid "Only this day (date or 1-7, optional)"
+msgstr "Seulement ce jour (date ou 1-7, facultatif)"
+
+#: block/index.js:69
+msgid "Only this level (optional)"
+msgstr "Uniquement ce niveau (facultatif)"
+
+#: block/index.js:76
+msgid "Show filter chips"
+msgstr "Afficher les puces de filtre"
+
+#: block/index.js:97
+msgid ""
+"Pick a timetable in the block settings. Add timetables under Cokama Tools > "
+"Timetables."
+msgstr ""
+"Choisissez un horaire dans les paramètres du bloc. Ajoutez des horaires sous "
+"Cokama Tools > Timetables."
+
+#: block/index.js:105
+msgid "The timetable shows here on the page."
+msgstr "L'horaire s'affiche ici sur la page."
+
+#: block/index.js:118
+msgid "A class or activity timetable, grouped by day."
+msgstr "Un planning de cours ou d'activités, regroupé par jour."

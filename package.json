@@ -1,0 +1,19 @@
+{
+  "name": "cokama-timetables",
+  "version": "1.2.22",
+  "private": true,
+  "description": "Playwright end-to-end tests for the Cokama Timetables WordPress plugin.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:screenshots": "node tests/e2e/capture-screenshots.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/littlegreenman70/cokama-timetables.git"
+  },
+  "license": "GPL-2.0-or-later",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,60 @@
+{
+    "translation-revision-date": "2026-12-15T17:10:42+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "block\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es_ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Timetable": [
+                "Horario"
+            ],
+            "Theme": [
+                "Tema"
+            ],
+            "Show the Today button": [
+                "Mostrar el bot\u00f3n Hoy"
+            ],
+            "Cokama Timetable": [
+                "Cokama Horario"
+            ],
+            "Choose a timetable": [
+                "Elige un horario"
+            ],
+            "View": [
+                "Ver"
+            ],
+            "Use the timetable setting": [
+                "Utilice la configuraci\u00f3n del horario"
+            ],
+            "List, grouped by day": [
+                "Lista, agrupada por d\u00eda"
+            ],
+            "Cards": [
+                "Tarjetas"
+            ],
+            "Only this day (date or 1-7, optional)": [
+                "S\u00f3lo este d\u00eda (fecha o 1-7, opcional)"
+            ],
+            "Only this level (optional)": [
+                "S\u00f3lo este nivel (opcional)"
+            ],
+            "Show filter chips": [
+                "Mostrar chips de filtro"
+            ],
+            "Pick a timetable in the block settings. Add timetables under Cokama Tools > Timetables.": [
+                "Elija un horario en la configuraci\u00f3n del bloque. Agregue horarios en Cokama Tools > Timetables."
+            ],
+            "The timetable shows here on the page.": [
+                "El horario se muestra aqu\u00ed en la p\u00e1gina."
+            ],
+            "A class or activity timetable, grouped by day.": [
+                "Un horario de clases o actividades, agrupado por d\u00eda."
+            ]
+        }
+    }
+}
